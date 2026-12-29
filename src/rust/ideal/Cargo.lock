@@ -1757,7 +1757,7 @@ dependencies = [
 [[package]]
 name = "odo-client"
 version = "0.1.0"
-source = "git+https://github.com/kcls/odo?tag=v3.2.0#7acb9476b137f1a11e811fb5e041983b487aca49"
+source = "git+https://github.com/kcls/odo?tag=v3.4.0-dev3#fe1def3df419de985f1319cf846d35c432229980"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -1778,7 +1778,7 @@ dependencies = [
 [[package]]
 name = "odo-service"
 version = "0.1.0"
-source = "git+https://github.com/kcls/odo?tag=v3.2.0#7acb9476b137f1a11e811fb5e041983b487aca49"
+source = "git+https://github.com/kcls/odo?tag=v3.4.0-dev3#fe1def3df419de985f1319cf846d35c432229980"
 dependencies = [
  "axum",
  "chrono",
