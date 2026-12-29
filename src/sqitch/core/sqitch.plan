@@ -1,0 +1,6 @@
+%syntax-version=1.0.0
+%project=ideal
+%uri=https://github.com/kcls/ideal
+
+001_schema 2026-11-25T19:28:53Z Bill Erickson <berickxx@gmail.com> # IdeaL's schema: ideas, discussion and the review workflow
+002_seed [001_schema] 2026-11-25T19:28:53Z Bill Erickson <berickxx@gmail.com> # Reference data: settings defaults, strategic goals, launch categories

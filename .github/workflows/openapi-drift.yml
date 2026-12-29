@@ -1,0 +1,57 @@
+name: OpenAPI Spec Drift Check
+
+# openapi/ideal.json is the committed record of IdeaL's HTTP API. This job
+# fails if the spec the service would emit differs from what's committed, so
+# a handler or schema change can't merge without regenerating it.
+#
+# The spec is dumped from the compiled binary and needs no database or
+# running service.
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'release/**'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  openapi-drift:
+    name: Check the committed OpenAPI spec is current
+    runs-on: ubuntu-latest
+    # The service Dockerfile's build image; bump it with the Dockerfile.
+    container: rust:1.99-bookworm
+    # A container job's default shell is sh (dash here), not the runner's bash.
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # The job runs as root in the container, but the checkout is owned by
+      # the runner user, so git refuses it after actions/checkout's own step.
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      # generate-openapi.sh checks operation ids with jq, which the Rust
+      # image lacks.
+      - name: Install jq
+        run: apt-get update && apt-get install -y --no-install-recommends jq
+
+      # The UI's types come from openapi-typescript through npx, which the
+      # Rust image lacks.
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Cache cargo build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src/rust/ideal
+
+      - name: Verify the OpenAPI spec is up to date
+        run: ./scripts/generate-openapi.sh --check

@@ -1,0 +1,72 @@
+# IdeaL's gateway routes and JWT policy, owned by IdeaL rather than the
+# platform. They deploy into the gateway's namespace (default): Gateway API
+# only attaches routes from the Gateway's own namespace. Cross-namespace
+# backendRefs into odo-pub are covered by the platform's
+# allow-envoy-to-odo-pub ReferenceGrant.
+#
+# Path prefixes claimed: /api/v1/ideal here, /ideal for the UI
+# (k8s/services/ui-ideal).
+# Odo's routing registry is meant to record them; see docs/plan.md (O4).
+
+# API docs (no auth required)
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ideal-api-docs
+  namespace: default
+spec:
+  parentRefs:
+    - name: envoy
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /api/v1/ideal/api-doc/openapi.json
+      backendRefs:
+        - name: ideal
+          namespace: odo-pub
+          port: 8080
+---
+# Protected API routes (JWT required via ideal-jwt-auth below)
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ideal-protected
+  namespace: default
+spec:
+  parentRefs:
+    - name: envoy
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/ideal
+      backendRefs:
+        - name: ideal
+          namespace: odo-pub
+          port: 8080
+---
+# JWT authentication for IdeaL's protected routes: the same odo-auth JWKS
+# provider the platform uses. The service also verifies every token itself
+# (odo-service's require_auth), as defence in depth.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: ideal-jwt-auth
+  namespace: default
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: ideal-protected
+  jwt:
+    providers:
+      - name: odo-auth
+        issuer: odo-auth
+        remoteJWKS:
+          uri: http://odo-auth.odo-pub.svc.cluster.local:8080/.well-known/jwks.json
+        claimToHeaders:
+          - header: x-user-id
+            claim: sub
+          - header: x-user-email
+            claim: email

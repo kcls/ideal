@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>IdeaL</title>
+    <script>
+      // Apply saved display preferences before first paint (no theme flash).
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem("ideal-next:prefs") || "{}"), r = document.documentElement
+          var dark = p.theme === "dark" || ((!p.theme || p.theme === "system") && matchMedia("(prefers-color-scheme: dark)").matches)
+          r.classList.toggle("dark", dark)
+          r.dataset.density = p.density || "comfortable"
+          r.dataset.text = p.textSize || "default"
+          if (p.reduceMotion) r.dataset.motion = "reduce"
+          if (p.underline) r.dataset.underline = "always"
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

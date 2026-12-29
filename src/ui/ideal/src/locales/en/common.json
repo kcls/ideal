@@ -1,0 +1,128 @@
+{
+  "app": {
+    "name": "KCLS IdeaL",
+    "home": "KCLS IdeaL, home",
+    "skipToContent": "Skip to main content",
+    "version": "Version {{version}}"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "myIdeas": "My ideas",
+    "newIdea": "New idea",
+    "manage": {
+      "label": "Manage",
+      "review": "Review queue",
+      "admin": "Admin"
+    }
+  },
+  "notifications": {
+    "label_zero": "Notifications",
+    "label_one": "Notifications, {{count}} unread",
+    "label_other": "Notifications, {{count}} unread",
+    "title": "Notifications",
+    "markAllRead": "Mark all read",
+    "unread": "Unread",
+    "none": "No notifications yet. Follow an idea to hear of its progress and discussion.",
+    "failed": "Couldn't load your notifications."
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "remove": "Remove"
+  },
+  "a11y": {
+    "close": "Close"
+  },
+  "search": {
+    "label": "Search the community",
+    "placeholder": "Search the community…"
+  },
+  "user": {
+    "menu": "Account menu for {{name}}",
+    "unknown": "Signed in",
+    "signOut": "Log out",
+    "language": "Interface language",
+    "theme": "Appearance",
+    "emailNotifications": "Email me notifications",
+    "preferencesSaved": "Preferences saved.",
+    "roles": {
+      "admin": "Site admin",
+      "director": "Director",
+      "reviewer": "Reviewer",
+      "staff": "Staff"
+    }
+  },
+  "theme": {
+    "light": "Light",
+    "contrast": "High contrast",
+    "dark": "Dark",
+    "system": "Match my device"
+  },
+  "uiLanguages": {
+    "en": "English",
+    "ar-XB": "Pseudo (right-to-left)"
+  },
+  "stages": {
+    "submitted": "Submitted",
+    "feasibility_review": "Feasibility Review",
+    "panel_review": "Panel Review",
+    "revisions_requested": "Revisions Requested",
+    "scoping": "Scoping & Planning",
+    "implementation": "Implementation",
+    "launched": "Launched",
+    "closed_criteria": "Closed — Did Not Meet Criteria",
+    "closed_not_feasible": "Closed — Not Feasible",
+    "closed_referred_out": "Closed — Referred Out"
+  },
+  "stepper": {
+    "step": "step {{step}} of {{total}}"
+  },
+  "paging": {
+    "label": "Pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "position": "Page {{page}} of {{pages}}"
+  },
+  "errors": {
+    "notFoundTitle": "Not found",
+    "notFoundBody": "That page or idea does not exist. It may have been removed.",
+    "genericTitle": "Couldn’t load this",
+    "genericBody": "Something went wrong. Try again in a moment.",
+    "noAccessTitle": "No access",
+    "noAccessBody": "Your account has not been given access to KCLS IdeaL. Ask an administrator if you need it.",
+    "forbiddenTitle": "You can't open this",
+    "forbiddenBody": "Your account can't see this page. If you think it should, ask an administrator.",
+    "backHome": "Back to home",
+    "tryAgain": "Try again",
+    "unexpected": "An unexpected error occurred.",
+    "unsupportedFile": "{{name}} can't be attached. Files may be: {{types}}.",
+    "status": {
+      "badRequest": "The request was invalid. Check your input and try again.",
+      "unauthorized": "Your session has expired. Please sign in again.",
+      "forbidden": "You don't have permission to do that.",
+      "notFound": "That item no longer exists. It may have been changed by someone else.",
+      "conflict": "That change conflicts with the current state. Refresh and try again.",
+      "tooLarge": "That file is too large to upload.",
+      "server": "Something went wrong on the server. Please try again.",
+      "other": "The request could not be completed."
+    },
+    "codes": {
+      "PERMISSION_DENIED": "You don't have permission to do that.",
+      "IDEA_CHANGED": "Someone changed this idea since you opened it. Reload the page to see their changes, then make yours again.",
+      "IDEA_LOCKED": "This idea is under review, so its author can no longer change it.",
+      "COMMENT_HIDDEN": "A moderator has hidden this comment, so it can't be changed.",
+      "ALREADY_HIDDEN": "A moderator has already hidden this.",
+      "NOT_HIDDEN": "This isn't hidden (another moderator may have restored it).",
+      "ATTACHMENT_EXISTS": "That file is already attached.",
+      "TOO_MANY_ATTACHMENTS": "An idea can have at most 10 attachments.",
+      "CATEGORY_EXISTS": "There's already a category of that name.",
+      "CATEGORY_CHANGED": "Someone changed this category since you opened it. Close this and open it again to see their changes.",
+      "DEPARTMENT_EXISTS": "There's already a department of that name.",
+      "DEPARTMENT_CHANGED": "Someone changed this department since you opened it. Close this and open it again to see their changes.",
+      "SETTINGS_CHANGED": "Someone changed the settings since you opened them. Reload the page to see their changes, then make yours again."
+    }
+  }
+}

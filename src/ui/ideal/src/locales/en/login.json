@@ -1,0 +1,29 @@
+{
+  "headline": "Where good ideas find each other.",
+  "pitch": "Share what you’d change, support what matters, and watch the best ideas become how KCLS works.",
+  "points": {
+    "share": "Share what you’d change",
+    "launch": "See the best ideas launch",
+    "together": "Built with colleagues across KCLS"
+  },
+  "footer": "King County Library System · Staff innovation portal",
+  "title": "Welcome back",
+  "subtitle": "Sign in with your KCLS staff account.",
+  "username": "Username",
+  "password": "Password",
+  "submit": "Sign in",
+  "ssoButton": "Sign in with {{label}}",
+  "showLocal": "Sign in with a username and password",
+  "or": "or",
+  "restricted": "Access is limited to active KCLS staff.",
+  "sessionExpired": "Your session has expired. Please sign in again.",
+  "errors": {
+    "credentials": "Sign-in failed. Check your username and password.",
+    "generic": "Sign-in failed. Please try again.",
+    "account_inactive": "SSO authentication succeeded, but your account is inactive. Please contact your administrator.",
+    "no_roles": "SSO authentication succeeded, but your account has not been granted application access. Please contact your administrator.",
+    "saml_auth_failed": "SSO authentication failed. Please try again or use a username and password.",
+    "saml_no_token": "SSO authentication completed but no session token was received. Please try again.",
+    "saml_token_invalid": "SSO authentication token was invalid. Please try again."
+  }
+}

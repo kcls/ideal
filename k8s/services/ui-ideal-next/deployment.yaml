@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: ui-ideal-next
+    part-of: odo
+    version: v1
+  name: ui-ideal-next
+  namespace: odo-pub
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ui-ideal-next
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: ui-ideal-next
+        component: ui-ideal-next
+        part-of: odo
+        version: v1
+    spec:
+      containers:
+        - env:
+            # URL path the SPA is served under; "/" serves it at the host
+            # root. Keep the HTTPRoute and the probe paths in step with it.
+            - name: IDEAL_NEXT_BASE_PATH
+              value: /ideal-next
+          image: localhost:32000/ui-ideal-next:latest
+          imagePullPolicy: Always
+          livenessProbe:
+            httpGet:
+              path: /ideal-next/
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          name: ui-ideal-next
+          ports:
+            - containerPort: 8080
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /ideal-next/
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          resources:
+            limits:
+              cpu: 200m
+              memory: 128Mi
+            requests:
+              cpu: 20m
+              memory: 32Mi

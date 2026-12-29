@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/* The prototype's font, self-hosted rather than fetched from Google. */
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant contrast (&:is(.contrast *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans:
+    "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-body: var(--body);
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
+  /* Stage colours: the dot or fill, then its text (stages.ts). */
+  --color-stage-new: var(--stage-new);
+  --color-stage-new-fg: var(--stage-new-fg);
+  --color-stage-review: var(--stage-review);
+  --color-stage-review-fg: var(--stage-review-fg);
+  --color-stage-planned: var(--stage-planned);
+  --color-stage-planned-fg: var(--stage-planned-fg);
+  --color-stage-scoping: var(--primary);
+  --color-stage-scoping-fg: var(--link);
+  --color-stage-progress: var(--stage-progress);
+  --color-stage-progress-fg: var(--stage-progress-fg);
+  --color-stage-done: var(--stage-done);
+  --color-stage-done-fg: var(--stage-done-fg);
+  --color-stage-stop: var(--destructive);
+  --color-stage-stop-fg: var(--destructive);
+  --color-link: var(--link);
+  --shadow-card: var(--card-shadow);
+  --shadow-primary: var(--primary-shadow);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * The prototype's "warm" theme (docs/prototype-reference/ui.md §4.2),
+ * light and dark. Where its colours fail WCAG AA as text (submitted grey,
+ * amber, blue, green), the text uses a darker shade of the same hue. Input
+ * borders and stage dots are darker than the prototype's too, for the 3:1
+ * a control's edge or a status mark needs (WCAG 1.4.11, TODO Q52).
+ * lib/contrast.test.ts measures all three themes.
+ */
+:root {
+  --background: #f4f2fb; /* paper */
+  --foreground: #211d2e; /* ink */
+  --body: #43404f; /* ink-body: idea text */
+  --card: #ffffff;
+  --card-foreground: #211d2e;
+  --popover: #ffffff;
+  --popover-foreground: #211d2e;
+  --primary: #6248e0; /* accent */
+  --primary-foreground: #ffffff;
+  --link: #6248e0;
+  --secondary: #faf9fe; /* surface-2 */
+  --secondary-foreground: #211d2e;
+  --muted: #f0edf7; /* faint */
+  --muted-foreground: #6b6778; /* ink2 */
+  --accent: #efeafc; /* accent-soft */
+  --accent-foreground: #4a34c0; /* accent-strong */
+  --panel: #211d2e; /* ink-panel */
+  --panel-foreground: #ffffff;
+  --destructive: #b5482f; /* s-stop */
+  --success: #2e7a45;
+  --warning: #8f5f14;
+  --border: #eae7f2; /* line */
+  --input: #86809a; /* 3:1 for a control's edge */
+  --ring: #6248e0;
+  --stage-new: #85827a;
+  --stage-new-fg: #6b6860;
+  --stage-review: #ad7418;
+  --stage-review-fg: #8f5f14;
+  --stage-planned: #7a5ac0;
+  --stage-planned-fg: #7a5ac0;
+  --stage-progress: #2f6fd6;
+  --stage-progress-fg: #2b68cc;
+  --stage-done: #3a9455;
+  --stage-done-fg: #2e7a45;
+  --card-shadow:
+    0 1px 2px rgb(33 29 46 / 0.04), 0 8px 22px rgb(33 29 46 / 0.05);
+  --primary-shadow: 0 8px 18px rgb(98 72 224 / 0.3);
+  --radius: 0.75rem;
+}
+
+/*
+ * High contrast: a light theme for anyone who finds the warm one faint.
+ * Every text colour is at least 7:1 (WCAG AAA) on every surface it sits
+ * on, and borders, inputs, the focus ring and the stage dots at least
+ * 3:1 (WCAG 1.4.11); lib/contrast.test.ts measures them. Change a
+ * colour here and that test says whether it still holds. It overrides
+ * :root, so it must come after it.
+ */
+.contrast {
+  --background: #f4f3f8;
+  --foreground: #0d0a14;
+  --body: #1c1926;
+  --card: #ffffff;
+  --card-foreground: #0d0a14;
+  --popover: #ffffff;
+  --popover-foreground: #0d0a14;
+  --primary: #3a1fb0;
+  --primary-foreground: #ffffff;
+  --link: #3a1fb0;
+  --secondary: #f4f3f8;
+  --secondary-foreground: #0d0a14;
+  --muted: #ecebf2;
+  --muted-foreground: #3d3a48;
+  --accent: #e8e3fb;
+  --accent-foreground: #261388;
+  --panel: #0d0a14;
+  --panel-foreground: #ffffff;
+  --destructive: #8a1f0c;
+  --success: #154d27;
+  --warning: #5e3a05;
+  --border: #6f6b80;
+  --input: #57536a;
+  --ring: #3a1fb0;
+  --stage-new: #6b6860;
+  --stage-new-fg: #45433d;
+  --stage-review: #a06a12;
+  --stage-review-fg: #5e3a05;
+  --stage-planned: #6a48b8;
+  --stage-planned-fg: #4b2d96;
+  --stage-progress: #2361c8;
+  --stage-progress-fg: #17448f;
+  --stage-done: #2e7d46;
+  --stage-done-fg: #154d27;
+  --card-shadow: none;
+  --primary-shadow: none;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #141019;
+  --foreground: #ece9f5;
+  --body: #cbc6da;
+  --card: #1e1a29;
+  --card-foreground: #ece9f5;
+  --popover: #1e1a29;
+  --popover-foreground: #ece9f5;
+  /* White on this violet is 3.5:1; dark text is 5.4:1. */
+  --primary: #8b74ff;
+  --primary-foreground: #120d24;
+  --link: #a390ff;
+  --secondary: #241f31;
+  --secondary-foreground: #ece9f5;
+  --muted: #241f31;
+  --muted-foreground: #a49eb8;
+  --accent: #2b2350;
+  --accent-foreground: #c7bdf5;
+  --panel: #2a2438;
+  --panel-foreground: #ffffff;
+  --destructive: #f4896e; /* AA on its own 20% wash (badges, buttons) */
+  --success: #54b46f;
+  --warning: #e0a94a;
+  --border: #332c46;
+  --input: #776d90;
+  --ring: #8b74ff;
+  --stage-new: #a6a2b4;
+  --stage-new-fg: #a6a2b4;
+  --stage-review: #e0a94a;
+  --stage-review-fg: #e0a94a;
+  --stage-planned: #a888e8;
+  --stage-planned-fg: #a888e8;
+  --stage-progress: #5a8ef0;
+  --stage-progress-fg: #5a8ef0;
+  --stage-done: #54b46f;
+  --stage-done-fg: #54b46f;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 26px rgb(0 0 0 / 0.55);
+  --primary-shadow: 0 8px 20px rgb(0 0 0 / 0.6);
+}
+
+/*
+ * Focus is a solid outline in every theme: the components' own ring is
+ * the ring colour at half strength, under 3:1 on a card (WCAG 1.4.11).
+ * Unlayered, so it wins over the utilities' outline-none.
+ */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

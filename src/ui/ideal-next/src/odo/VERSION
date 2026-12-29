@@ -1,0 +1,4 @@
+# odo-ui-shell's src/odo, copied by scripts/sync-odo-core.sh. Don't edit this
+# folder: change odo-ui-shell, release it, and sync again.
+ref 22271eabc276287e91a51c0ec402f0e846c764ce308a1276058ffde1b436f205
+commit 22271eabc276287e91a51c0ec402f0e846c764ce308a1276058ffde1b436f205

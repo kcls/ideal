@@ -1,0 +1,244 @@
+{
+  "home": "Home",
+  "breadcrumb": "Breadcrumb",
+  "rail": "About this idea",
+  "unknownPerson": "Unknown",
+  "byline": "By {{name}} · {{date}}",
+  "support": {
+    "label": "Support",
+    "count_one": "supporter",
+    "count_other": "supporters",
+    "countOnly_one": "{{count}} supporter",
+    "countOnly_other": "{{count}} supporters"
+  },
+  "follow": {
+    "label": "Follow"
+  },
+  "details": {
+    "title": "Details",
+    "category": "Category",
+    "impact": "Area of impact",
+    "systemWide": "System-wide",
+    "unknownPlace": "A place no longer listed",
+    "departments": "Reviewing departments",
+    "notYet": "Not yet assigned",
+    "manager": "Responsible manager",
+    "submitted": "Submitted",
+    "pathway": "Pathway",
+    "start": "Start",
+    "completion": "Target go-live",
+    "project": "Project",
+    "projectLink": "View the project plan"
+  },
+  "pathways": {
+    "pilot": "Pilot / Prototype",
+    "full": "Full Implementation",
+    "research": "Further Research & Exploration",
+    "grant": "Grant-Driven Project",
+    "parking_lot": "Innovation Pipeline Parking Lot"
+  },
+  "outcomes": {
+    "approved": "Approved",
+    "revisions_requested": "Revisions Requested",
+    "closed_criteria": "Did Not Meet Criteria",
+    "closed_not_feasible": "Not Feasible",
+    "closed_referred_out": "Referred Out"
+  },
+  "progress": {
+    "title": "Workflow status",
+    "since": "Since {{date}}",
+    "nextStep": "Next step expected by {{date}}",
+    "state": {
+      "done": "done",
+      "current": "current stage",
+      "todo": "not yet",
+      "off": "not reached"
+    }
+  },
+  "timeline": {
+    "title": "Progress",
+    "submitted": "Submitted",
+    "stage": "Moved to {{stage}}",
+    "stageUnknown": "Moved to a new stage",
+    "decision": "Panel decision: {{outcome}}",
+    "pathway": "Pathway set: {{pathway}}",
+    "note": "Update from {{name}}"
+  },
+  "actions": {
+    "title": "Manage",
+    "edit": "Edit idea",
+    "withdraw": "Withdraw idea"
+  },
+  "withdraw": {
+    "title": "Withdraw this idea?",
+    "body": "It will no longer be visible to anyone, you included. This can't be undone.",
+    "confirm": "Withdraw",
+    "done": "Your idea was withdrawn."
+  },
+  "comments": {
+    "title_one": "Discussion · {{count}}",
+    "title_other": "Discussion · {{count}}",
+    "placeholder": "Add a comment…",
+    "replyPlaceholder": "Write a reply…",
+    "post": "Post",
+    "reply": "Reply",
+    "replyTo": "Reply to {{name}}",
+    "by": "Comment by {{name}}",
+    "edited": "(edited)",
+    "editLabel": "Your comment",
+    "editYours": "Edit your comment",
+    "deleteYours": "Delete your comment",
+    "deleteTitle": "Delete this comment?",
+    "deleteBody": "Replies to it stay; it shows as deleted.",
+    "deletedToast": "Comment deleted.",
+    "deleted": "This comment was deleted.",
+    "hidden": "Hidden",
+    "hiddenPlaceholder": "This comment was hidden by a moderator.",
+    "hideBy": "Hide the comment by {{name}}",
+    "restoreBy": "Restore the comment by {{name}}",
+    "empty": "No comments yet — start the discussion."
+  },
+  "attachments": {
+    "title_one": "Attachments ({{count}})",
+    "title_other": "Attachments ({{count}})",
+    "label": "Attachments",
+    "choose": "Choose files",
+    "add": "Add files",
+    "adding": "Adding…",
+    "hint": "Up to {{max}} files: {{types}}.",
+    "refused": "Not added: {{names}}. Files may be: {{types}}.",
+    "unstage": "Remove {{name}}",
+    "download": "Download {{name}}",
+    "remove": "Remove {{name}}",
+    "removeTitle": "Remove {{name}}?",
+    "removeBody": "It will no longer be attached to this idea.",
+    "failed": "Couldn't attach {{name}}: {{reason}}"
+  },
+  "moderation": {
+    "hideIdea": "Hide idea",
+    "hideAction": "Hide",
+    "restoreAction": "Restore",
+    "hiddenTitle": "Hidden from staff",
+    "hiddenBecause": "Hidden for “{{reason}}” by {{name}}.",
+    "noteSaid": "Note: {{note}}",
+    "reason": "Reason",
+    "noteOptional": "Note (optional)",
+    "noteRequired": "Note (required for “Other”)",
+    "noteHint": "For moderators only; the author never sees it.",
+    "noteNeeded": "Say what the reason is.",
+    "notifyAuthor": "Tell the author why (the reason, not the note)",
+    "reasons": {
+      "not_appropriate": "Not appropriate",
+      "off_topic": "Unrelated or not applicable",
+      "satirical": "Satirical or a joke",
+      "targeting_individual": "Targets an individual",
+      "foul_language": "Foul language",
+      "confidential": "Confidential or private information",
+      "spam": "Spam or advertising",
+      "duplicate": "Duplicate",
+      "other": "Other"
+    },
+    "hide": {
+      "title": {
+        "idea": "Hide this idea",
+        "comment": "Hide this comment"
+      },
+      "description": {
+        "idea": "Only moderators will see it, marked as hidden, until it is restored.",
+        "comment": "Others will see a placeholder; its replies stay."
+      },
+      "confirm": "Hide",
+      "done": {
+        "idea": "The idea is hidden.",
+        "comment": "The comment is hidden."
+      }
+    },
+    "restore": {
+      "title": {
+        "idea": "Restore this idea",
+        "comment": "Restore this comment"
+      },
+      "description": {
+        "idea": "Everyone who could see it will see it again.",
+        "comment": "Everyone will see it again."
+      },
+      "confirm": "Restore",
+      "done": {
+        "idea": "The idea is restored.",
+        "comment": "The comment is restored."
+      }
+    }
+  },
+  "similar": {
+    "title_one": "{{count}} similar idea already exists",
+    "title_other": "{{count}} similar ideas already exist",
+    "hint": "If one is yours, support it instead. They open in a new tab, so your draft stays put.",
+    "newTab": "(opens in a new tab)"
+  },
+  "form": {
+    "optional": "(optional)",
+    "fixTitle": "Some fields need attention",
+    "missing": "Please complete the required fields: {{fields}}.",
+    "fixBody": "Check the highlighted fields.",
+    "limit": "Up to {{max}} characters.",
+    "title": "Title",
+    "titlePlaceholder": "A short, clear title — e.g. “Short ‘Ask IT’ microlearning videos for staff”",
+    "titleHint": "Up to {{max}} characters.",
+    "category": "Category",
+    "summary": "Summary",
+    "summaryPlaceholder": "One sentence: the key point of your idea",
+    "summaryHint": "One sentence, up to {{max}} characters.",
+    "impact": {
+      "label": "Area of impact",
+      "where": "Where should this start?",
+      "systemWide": "System-wide (all of {{name}})",
+      "place": "Where in {{area}}",
+      "allOf": "All of {{area}}",
+      "hint": "Pick system-wide or an area, then optionally narrow it to one place."
+    },
+    "details": "Details",
+    "detailsPlaceholder": "Describe the idea in more detail — what you’re proposing and how it would work.",
+    "problem": "Problem / Opportunity",
+    "problemPlaceholder": "What prompted this — the problem it solves or the opportunity it opens.",
+    "beneficiary": "Who benefits",
+    "beneficiaryPlaceholder": "e.g. adults learning computer skills; staff working the service desk",
+    "goals": "Aligned strategic goals",
+    "goalsHint": "Pick any that apply, up to {{max}}.",
+    "errors": {
+      "required": "This is required.",
+      "tooShort_one": "Use at least {{count}} character.",
+      "tooShort_other": "Use at least {{count}} characters.",
+      "tooLong_one": "Use at most {{count}} character.",
+      "tooLong_other": "Use at most {{count}} characters.",
+      "tooManyGoals_one": "Pick at most {{count}} goal.",
+      "tooManyGoals_other": "Pick at most {{count}} goals."
+    }
+  },
+  "new": {
+    "title": "Share a new idea",
+    "subtitle": "Big or small — if it could make KCLS better, we want to hear it.",
+    "submit": "Submit idea",
+    "posted": "Your idea is posted.",
+    "filesFailed_one": "Your idea is posted, but {{names}} couldn't be attached. You can add it from the idea's page.",
+    "filesFailed_other": "Your idea is posted, but {{count}} files couldn't be attached ({{names}}). You can add them from the idea's page.",
+    "tips": {
+      "title": "Tips for a great idea",
+      "problem": "Lead with the problem, then your fix.",
+      "specific": "Be specific — who benefits, and how?",
+      "one": "One idea per post keeps support clear.",
+      "similar": "Check similar ideas, and support one instead if it already exists."
+    },
+    "next": {
+      "title": "What happens next",
+      "support": "Colleagues support and discuss your idea.",
+      "feasibility": "A department reviews its feasibility.",
+      "panel": "The panel decides what moves forward."
+    }
+  },
+  "edit": {
+    "title": "Edit idea",
+    "subtitle": "Changes to “{{title}}” save when you choose Save changes. Attachments are on the idea's page.",
+    "submit": "Save changes",
+    "saved": "Changes saved."
+  }
+}

@@ -1,0 +1,4 @@
+# Not ours to format: odo's vendored UI core (src/core/VENDORED.md) and
+# the types generated from the API's spec (scripts/generate-openapi.sh).
+src/core
+src/api/types

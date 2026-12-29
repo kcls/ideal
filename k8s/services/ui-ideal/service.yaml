@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: ui-ideal
+    part-of: odo
+    version: v1
+  name: ui-ideal
+  namespace: odo-pub
+spec:
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8080
+  selector:
+    app: ui-ideal
+    version: v1
+  type: ClusterIP

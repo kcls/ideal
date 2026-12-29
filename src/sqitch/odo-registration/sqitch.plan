@@ -1,0 +1,13 @@
+%syntax-version=1.0.0
+%project=ideal-odo
+%uri=https://github.com/kcls/ideal/src/sqitch/odo-registration
+
+# What IdeaL installs in odo's database, in place of the registration
+# manifest odo-register applied: odo's docs/tech-docs/writing-data-in-sql.md
+# lists the tables and the rules. Deployed by the ideal-migrate image,
+# after IdeaL's own schema, when it is given ODO_DATABASE_URL.
+# Templates are written as a $templates$ JSON block so the crate's
+# tests (src/rust/ideal/src/registration.rs) can read and render each
+# one with its sample data, as odo-notify's API did on create.
+
+001_ideal_registration [odo:002_odo_seed odo:003_directory_upload_mapping odo:015_saml_default_roles] 2026-12-19T14:22:19Z Bill Erickson <berickxx@gmail.com> # Permissions, ideal-* roles and their grants, ideal-user as a SAML default role, notification templates and asset directories, from the registration manifest; inserts only what is missing

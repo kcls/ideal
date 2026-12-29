@@ -1,0 +1,133 @@
+name: CI
+
+# Lint and unit tests. Everything here runs without a cluster or a database;
+# the integration and pgTAP suites in scripts/run-tests.sh need live
+# services and stay a manual/runbook step.
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'release/**'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  rust:
+    name: Rust lint and unit tests
+    runs-on: ubuntu-latest
+    # The service Dockerfile's build image, so CI compiles with the same Rust
+    # and system libraries as the image does; bump it with the Dockerfile.
+    container: rust:1.99-bookworm
+    # A container job's default shell is sh (dash here), not the runner's bash.
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install clippy
+        run: rustup component add clippy
+
+      - name: Cache cargo build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            src/rust/ideal
+            tests/integration
+
+      # odo-client/odo-service are git dependencies on the public odo repo,
+      # pinned by Cargo.lock; no credential is needed to fetch them.
+      - name: Clippy
+        working-directory: src/rust/ideal
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Unit tests
+        working-directory: src/rust/ideal
+        run: cargo test
+
+      # The integration suite needs the cluster to run, but it must still
+      # compile and lint cleanly.
+      - name: Clippy (integration tests)
+        working-directory: tests/integration
+        run: cargo clippy --tests -- -D warnings
+
+  ui:
+    name: UI typecheck, lint, tests and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/ui/ideal
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # The Dockerfile's Node: React Router 8 needs >= 22.22.
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: src/ui/ideal/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npx vitest run
+
+      # `npm run build` runs tsc -b (the typecheck) before vite build.
+      - name: Build
+        run: npm run build
+
+  ui-next:
+    name: Next UI tests, typecheck and build
+    # Off for now. Its odo-ui-shell checkout needs actions/checkout v6
+    # (6.0.3 or later): that repository uses SHA-256 object ids, which v4
+    # can't fetch. Run the same checks locally: scripts/run-tests.sh --ui,
+    # then ODO_UI_SHELL_HOME=<checkout> scripts/sync-odo-core.sh --check.
+    if: false
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/ui/ideal-next
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # The Dockerfile's Node: React Router 8 needs >= 22.22, Vite 8 >= 22.12.
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: src/ui/ideal-next/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unit tests
+        run: npx vitest run
+
+      # `npm run build` runs tsc -b (the typecheck, translation keys included)
+      # before vite build.
+      - name: Build
+        run: npm run build
+
+      # src/odo must be odo-ui-shell's at the commit its VERSION names.
+      - name: Check out odo-ui-shell
+        uses: actions/checkout@v4
+        with:
+          repository: kcls/odo-ui-shell
+          path: odo-ui-shell
+          fetch-depth: 0
+
+      - name: src/odo matches odo-ui-shell
+        working-directory: .
+        env:
+          ODO_UI_SHELL_HOME: ${{ github.workspace }}/odo-ui-shell
+        run: ./scripts/sync-odo-core.sh --check

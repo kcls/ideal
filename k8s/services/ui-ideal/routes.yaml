@@ -1,0 +1,22 @@
+# Route for the IdeaL SPA. Served publicly (no SecurityPolicy): sign-in
+# happens in the app against odo-auth, and every API call carries its
+# token. The platform's allow-envoy-to-odo-pub ReferenceGrant covers the
+# cross-namespace backend. Keep the path in step with the deployment's
+# IDEAL_BASE_PATH.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ui-ideal-routes
+  namespace: default
+spec:
+  parentRefs:
+    - name: envoy
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ideal
+      backendRefs:
+        - name: ui-ideal
+          namespace: odo-pub
+          port: 80

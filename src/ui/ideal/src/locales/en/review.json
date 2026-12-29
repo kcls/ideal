@@ -1,0 +1,256 @@
+{
+  "unknownPerson": "Unknown",
+  "notRouted": "Not routed yet",
+  "private": "Private workspace: the submitter and the public don't see this",
+  "byline": "Submitted by {{name}}",
+  "publicPage": "Open the idea's public page",
+  "due": {
+    "overdue": "Overdue",
+    "due_soon": "Due soon"
+  },
+  "priority": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "meta": {
+    "stage": "Stage",
+    "departments": "Departments",
+    "primary": "primary",
+    "manager": "Manager",
+    "none": "Not assigned",
+    "due": "Feasibility due",
+    "priority": "Priority"
+  },
+  "tabs": {
+    "label": "Workspace",
+    "overview": "Overview",
+    "feasibility": "Feasibility",
+    "scoping": "Scoping",
+    "discussion": "Private discussion",
+    "history": "History"
+  },
+  "queue": {
+    "title": "Review queue",
+    "subtitle": "Ideas moving through review. Nothing here is visible to submitters.",
+    "tabs": "Queues",
+    "tab": {
+      "mine": "My departments",
+      "intake": "Intake",
+      "all": "All",
+      "panel": "Panel"
+    },
+    "filters": "Filters",
+    "department": "Filter by department",
+    "anyDepartment": "Any department",
+    "due": "Filter by due date",
+    "anyDue": "Any due date",
+    "sort": "Sort",
+    "sorts": {
+      "due": "Soonest due",
+      "waiting": "Longest waiting",
+      "newest": "Newest"
+    },
+    "count_one": "{{count}} idea",
+    "count_other": "{{count}} ideas",
+    "caption": "Ideas in review",
+    "columns": {
+      "idea": "Idea",
+      "stage": "Stage",
+      "departments": "Departments",
+      "manager": "Manager",
+      "due": "Feasibility due",
+      "priority": "Priority",
+      "since": "In stage since"
+    },
+    "by": "by {{name}}",
+    "empty": {
+      "mine": "Nothing routed to your departments needs you right now.",
+      "intake": "No new ideas waiting — all caught up.",
+      "all": "No ideas in review match.",
+      "panel": "Nothing is awaiting the panel."
+    }
+  },
+  "moves": {
+    "title": "Stage actions",
+    "none": "No stage moves are open to you here.",
+    "intro": "The idea's followers hear of it. A public note shows on its progress.",
+    "setbackIntro": "This takes the idea off its path. Its followers hear of it.",
+    "labels": {
+      "assign": "Start feasibility review",
+      "toPanel": "Send to panel review",
+      "backToFeasibility": "Back to feasibility review",
+      "toImplementation": "Move to implementation",
+      "launch": "Launch",
+      "returnToIntake": "Return to intake",
+      "reopen": "Reopen to intake",
+      "closeCriteria": "Close — Did Not Meet Criteria",
+      "closeNotFeasible": "Close — Not Feasible",
+      "closeReferredOut": "Close — Referred Out",
+      "other": "Move to {{stage}}"
+    },
+    "blockers": {
+      "department": "Route it to a department first.",
+      "feasibility_summary": "Write the feasibility & cost summary first."
+    },
+    "pathway": "Implementation pathway",
+    "choosePathway": "Choose a pathway",
+    "publicReason": "Reason, shown on the idea's progress (required)",
+    "publicNote": "Public note (optional)",
+    "publicHint": "The submitter and everyone who can see the idea read this.",
+    "reason": "Reason, for reviewers (required)",
+    "note": "Internal note (optional)",
+    "noteHint": "Kept in the history; the submitter never sees it.",
+    "required": "This is required.",
+    "done": "Moved to {{stage}}."
+  },
+  "panel": {
+    "title": "Record the panel's decision",
+    "intro": "The rationale goes on the idea's public progress; the scores stay here.",
+    "outcome": "Outcome",
+    "chooseOutcome": "Choose an outcome",
+    "outcomes": {
+      "approved": "Approve → Scoping",
+      "revisions_requested": "Request revisions",
+      "closed_criteria": "Closed — Did Not Meet Criteria",
+      "closed_not_feasible": "Closed — Not Feasible",
+      "closed_referred_out": "Closed — Referred Out"
+    },
+    "rationale": "Rationale",
+    "rationalePlaceholder": "Recorded with the decision and shown to the submitter",
+    "scores": "Criteria scores (1–5, optional)",
+    "criteria": {
+      "impact": "Impact",
+      "cost": "Cost",
+      "risk": "Risk",
+      "equity": "Equity",
+      "scalability": "Scalability",
+      "alignment": "KCLS alignment"
+    },
+    "noScore": "—",
+    "meeting": "Panel meeting date (optional)",
+    "record": "Record decision",
+    "recorded": "Decision recorded.",
+    "past": "Panel decisions",
+    "decidedBy": "{{name}} · {{date}}",
+    "meetingOn": "meeting of {{date}}"
+  },
+  "notes": {
+    "title": "Public notes",
+    "intro": "Updates for the idea's public progress, which everyone who can see the idea reads.",
+    "label": "A public note",
+    "placeholder": "Share an update on this idea…",
+    "add": "Add note",
+    "added": "Note added.",
+    "removeLabel": "Remove the note of {{date}}",
+    "removeTitle": "Remove this note?",
+    "removeBody": "It comes off the idea's public progress."
+  },
+  "documents": {
+    "optional": "(optional)",
+    "required": "This is required.",
+    "saved": "Saved.",
+    "lastSaved": "Last saved by {{name}}, {{date}}",
+    "notWritten": "Not written yet."
+  },
+  "feasibility": {
+    "title": "Feasibility & Cost Summary",
+    "intro": "The reviewers' assessment the panel reads — not an approval or a denial.",
+    "closed": "The summary is written in feasibility review, and revised with revisions requested or in panel review.",
+    "fields": {
+      "feasibility": "Technical feasibility",
+      "cost": "Cost considerations",
+      "security": "Security implications",
+      "resources": "Required resources",
+      "recommendation": "Recommendation"
+    },
+    "save": "Save summary",
+    "update": "Update summary"
+  },
+  "scoping": {
+    "title": "Scoping & Planning",
+    "intro": "Develop the approved idea into a defined initiative, with its submitter.",
+    "closed": "The plan is written once the panel approves the idea, in scoping and in implementation.",
+    "fields": {
+      "pilot_design": "Pilot / prototype design",
+      "testing_scope": "Testing scope",
+      "success_metrics": "Success metrics",
+      "resource_needs": "Resource needs & timelines",
+      "dependencies_risks": "Dependencies & risks",
+      "change_management": "Communication & change management",
+      "equity_accessibility": "Equity & accessibility",
+      "budget_path": "Budget / funding path"
+    },
+    "save": "Save plan",
+    "update": "Update plan"
+  },
+  "discussion": {
+    "title": "Private discussion",
+    "intro": "For the routed departments' reviewers and directors; the submitter never sees it.",
+    "empty": "No messages yet.",
+    "label": "A message to the reviewers",
+    "placeholder": "Write to the other reviewers…",
+    "post": "Post message"
+  },
+  "history": {
+    "title": "History",
+    "intro": "Everything that happened to the idea, oldest first.",
+    "empty": "No history yet.",
+    "system": "IdeaL",
+    "stages": "{{from}} → {{to}}",
+    "kinds": {
+      "submitted": "Submitted",
+      "edited": "Edited",
+      "withdrawn": "Withdrawn",
+      "routed": "Routed",
+      "unrouted": "Routing removed",
+      "primary_changed": "Primary department changed",
+      "manager_assigned": "Responsible manager changed",
+      "returned_to_intake": "Returned to intake",
+      "stage_changed": "Stage changed",
+      "panel_decided": "Panel decision",
+      "pathway_set": "Pathway set",
+      "tracking_updated": "Tracking updated",
+      "feasibility_saved": "Feasibility summary saved",
+      "scoping_saved": "Scoping plan saved",
+      "note_added": "Public note added",
+      "note_removed": "Public note removed",
+      "attachment_added": "Attachment added",
+      "attachment_removed": "Attachment removed",
+      "idea_hidden": "Idea hidden",
+      "idea_restored": "Idea restored",
+      "comment_hidden": "Comment hidden",
+      "comment_restored": "Comment restored"
+    }
+  },
+  "director": {
+    "saved": "Saved.",
+    "routing": {
+      "title": "Routing",
+      "intro": "The departments that review it, one primary. Each sees it in its queue; they share the private discussion.",
+      "closed": "A launched or closed idea doesn't change here; reopen it first.",
+      "departments": "Reviewing departments",
+      "primary": "Primary department",
+      "save": "Save routing"
+    },
+    "manager": {
+      "title": "Responsible manager",
+      "intro": "A member of one of the reviewing departments.",
+      "routeFirst": "Route it to a department first; the manager is one of its members.",
+      "label": "Manager",
+      "unassigned": "Not assigned",
+      "save": "Save manager"
+    },
+    "tracking": {
+      "title": "Tracking",
+      "nextStep": "Next step expected by",
+      "nextStepHint": "Shown on the idea's public page.",
+      "start": "Estimated start",
+      "completion": "Target go-live",
+      "estimatePlaceholder": "e.g. Q3 2027",
+      "url": "Project link",
+      "urlHint": "An https address, such as the project's own tracker.",
+      "save": "Save tracking"
+    }
+  }
+}

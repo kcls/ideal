@@ -1,0 +1,22 @@
+# Route for IdeaL. Served publicly (no SecurityPolicy): sign-in
+# happens in the app, and the odo APIs it calls are routed and
+# JWT-protected by odo's own routes. The platform's allow-envoy-to-odo-pub
+# ReferenceGrant covers the cross-namespace backend. Keep the path in step
+# with the deployment's IDEAL_NEXT_BASE_PATH.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ui-ideal-next-routes
+  namespace: default
+spec:
+  parentRefs:
+    - name: envoy
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ideal-next
+      backendRefs:
+        - name: ui-ideal-next
+          namespace: odo-pub
+          port: 80

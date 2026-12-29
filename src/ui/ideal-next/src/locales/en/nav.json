@@ -1,0 +1,31 @@
+{
+  "primary": "Primary",
+  "breadcrumb": "Breadcrumb",
+  "menu": "Menu",
+  "ideas": "Ideas",
+  "myIdeas": "My ideas",
+  "myIdeasSubmitted": "My ideas: submitted",
+  "myIdeasFollowing": "My ideas: following",
+  "newIdea": "Share an idea",
+  "idea": "Idea",
+  "editIdea": "Edit idea",
+  "settings": "Settings",
+  "settingsDisplay": "Display settings",
+  "settingsAccessibility": "Accessibility settings",
+  "settingsNotifications": "Notification settings",
+  "notFound": "Page not found",
+  "account": "{{initials}}, account menu for {{name}}",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "signedOutTitle": "Signed out",
+  "signedOutBody": "You're signed out on this device.",
+  "collapse": "Collapse side bar",
+  "expand": "Expand side bar",
+  "search": {
+    "label": "Search ideas",
+    "placeholder": "Search ideas"
+  },
+  "globalAction": {
+    "label": "Share an idea"
+  }
+}

@@ -1,0 +1,11 @@
+mod admin;
+mod attachments;
+mod auth;
+mod comments;
+mod ideas;
+mod me;
+mod moderation;
+mod notifications;
+mod reference;
+mod review;
+mod settings;

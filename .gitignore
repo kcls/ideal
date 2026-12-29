@@ -1,0 +1,32 @@
+# Local-only notes (e.g. security findings in the prototype)
+*.local.md
+
+# Rust build output. Each crate carries its own /target/ ignore, but a
+# renamed or removed crate leaves its target/ behind, where `git add -A`
+# would stage thousands of build artifacts.
+target/
+
+# Node
+node_modules/
+dist/
+
+# Environment files
+.env
+.env.*
+!.env.example
+.pgpass
+
+# IDEs and OS
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs and scratch
+*.log
+tmp/
+
+.claude

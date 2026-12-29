@@ -1,0 +1,67 @@
+{
+  "title": "Ideas",
+  "subtitle": "Ideas and updates from staff across KCLS. Support the ones you'd like to see, and follow them to hear how they go.",
+  "share": "Share an idea",
+  "search": {
+    "label": "Search ideas",
+    "placeholder": "Search ideas"
+  },
+  "sort": {
+    "label": "Sort by",
+    "newest": "Newest",
+    "supported": "Most supported",
+    "discussed": "Most discussed",
+    "updated": "Recently updated",
+    "relevance": "Best match"
+  },
+  "filters": {
+    "label": "Filters",
+    "stage": "Filter by stage",
+    "allStages": "All stages",
+    "category": "Filter by category",
+    "allCategories": "All categories",
+    "following": "Following",
+    "clear": "Clear filters",
+    "clearSearch": "Clear search"
+  },
+  "results": {
+    "count_one": "{{count}} idea",
+    "count_other": "{{count}} ideas",
+    "searching_one": "{{count}} idea matches “{{q}}”",
+    "searching_other": "{{count}} ideas match “{{q}}”"
+  },
+  "empty": {
+    "filtered": "No ideas match your search or filters.",
+    "none": "No ideas yet. Be the first to share one."
+  },
+  "mine": {
+    "title": "My ideas",
+    "subtitle": "The ideas you've shared, and the ones you follow.",
+    "tabs": "My ideas",
+    "tab": {
+      "submitted": "Submitted",
+      "following": "Following"
+    },
+    "empty": {
+      "submitted": "You haven't shared an idea yet.",
+      "following": "You're not following any ideas yet. Follow one from its page to hear of its progress and discussion."
+    },
+    "columns": {
+      "title": "Idea",
+      "stage": "Stage",
+      "supporters": "Supporters",
+      "comments": "Comments",
+      "updated": "Updated"
+    }
+  },
+  "card": {
+    "unknownAuthor": "Unknown author",
+    "supporters_one": "{{count}} supporter",
+    "supporters_other": "{{count}} supporters",
+    "supported": "You support this",
+    "comments_one": "{{count}} comment",
+    "comments_other": "{{count}} comments",
+    "departments": "Reviewing department",
+    "moreDepartments": "and {{count}} more"
+  }
+}

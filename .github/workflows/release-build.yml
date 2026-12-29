@@ -1,0 +1,287 @@
+name: Release Build
+
+# Publishes container images for every service in service-map.yaml.
+#
+#   push to build/<name>  -> :<short-sha>
+#   push of tag vX.Y.Z    -> :<short-sha>, :vX.Y.Z, :vX.Y
+#   push of tag vX.Y.Z-rc1 -> :<short-sha>, :vX.Y.Z-rc1  (no line tag)
+#   workflow_dispatch     -> :<short-sha>, optionally a subset of services
+#
+# build/** is for working branches that need deployable images without a
+# release: name the branch build/<anything> and every push publishes the
+# full set at that commit. Only ever the sha tag -- never a moving branch
+# tag, which would change what a pod runs on its next restart without a
+# manifest change saying so.
+#
+# release/** branches publish nothing: a release is its vX.Y.Z tag, and
+# CI already builds and tests every push to them.
+#
+# A published vX.Y.Z tag is never re-pointed; a bad release is superseded by
+# the next patch.
+#
+# Deployment is deliberately out of scope: this repository publishes images and
+# manifests, and a private per-installation repository decides what runs where.
+#
+# IdeaL versions independently of the odo platform it runs on. Each release
+# must state the odo version range it works against -- the odo-client/
+# odo-service git dependency pin in Cargo.lock is the coupling, and nothing
+# enforces it at build time.
+#
+# The scheme, and the Odo each release needs: README.md, "Releases".
+
+on:
+  push:
+    branches:
+      - 'build/**'
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      services:
+        description: 'Comma-separated services to build (default: all)'
+        required: false
+        default: ''
+
+env:
+  REGISTRY: ghcr.io
+  # Each project owns its own GHCR namespace -- ghcr.io/<owner>/<repo>/<service>
+  # -- so image names never collide between repositories that ship a service of
+  # the same name.
+  IMAGE_PREFIX: ${{ github.repository }}
+
+jobs:
+  plan:
+    name: Plan Build
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      services: ${{ steps.plan.outputs.services }}
+      version: ${{ steps.version.outputs.version }}
+      is-release: ${{ steps.version.outputs.is-release }}
+      is-prerelease: ${{ steps.version.outputs.is-prerelease }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install yq
+        run: |
+          sudo wget -qO /usr/bin/yq \
+            https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64
+          sudo chmod +x /usr/bin/yq
+
+      - name: Resolve version
+        id: version
+        run: |
+          if [[ "${{ github.ref_type }}" != "tag" ]]; then
+            echo "version=${{ github.ref_name }}" >> $GITHUB_OUTPUT
+            echo "is-release=false" >> $GITHUB_OUTPUT
+            echo "is-prerelease=false" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          TAG="${{ github.ref_name }}"
+
+          # Semver build metadata is a legal git tag but not a legal image
+          # tag, so catch it here rather than deep in an opaque push error.
+          if [[ "$TAG" == *+* ]]; then
+            echo "::error::Tag '$TAG' contains '+': semver build metadata is not a legal container image tag. Use a '-' prerelease suffix instead."
+            exit 1
+          fi
+
+          # vX.Y.Z, optionally with a prerelease suffix (v1.2.3-rc1).
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Tag '$TAG' is not a vX.Y.Z or vX.Y.Z-suffix release tag"
+            exit 1
+          fi
+
+          echo "version=$TAG" >> $GITHUB_OUTPUT
+          echo "is-release=true" >> $GITHUB_OUTPUT
+
+          # A suffixed tag is a prerelease: it publishes its own full tag but
+          # must never move the vX.Y line tag, which means "newest released
+          # patch on this line".
+          if [[ -n "${BASH_REMATCH[1]}" ]]; then
+            echo "is-prerelease=true" >> $GITHUB_OUTPUT
+            echo "Prerelease $TAG: no vX.Y line tag will be moved."
+          else
+            echo "is-prerelease=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Select services
+        id: plan
+        run: |
+          # A release build is whole: every service, so a version tag names a
+          # coherent set of images. The subset input exists only to re-run a
+          # single service after an infrastructure failure.
+          REQUESTED="${{ github.event.inputs.services }}"
+
+          if [[ -n "$REQUESTED" ]]; then
+            SERVICES=$(echo "$REQUESTED" | tr ',' '\n' \
+              | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' \
+              | grep -v '^$' | jq -R . | jq -s -c .)
+
+            # Fail loudly on a typo rather than silently building nothing.
+            for service in $(echo "$SERVICES" | jq -r '.[]'); do
+              if [[ "$(yq eval "(.services + (.images // {})) | has(\"$service\")" service-map.yaml)" != "true" ]]; then
+                echo "::error::Unknown service '$service' (not in service-map.yaml)"
+                exit 1
+              fi
+            done
+          else
+            SERVICES=$(yq eval '(.services + (.images // {})) | keys' service-map.yaml -o json | jq -c .)
+          fi
+
+          MATRIX=$(yq eval -o json '.services + (.images // {})' service-map.yaml \
+            | jq -c --argjson want "$SERVICES" '
+                to_entries
+                | map(select(.key as $k | $want | index($k)))
+                | map({name: .key, dockerfile: .value.build.dockerfile,
+                       context: (.value.build.context // ".")})
+                | {include: .}')
+
+          if [[ "$(echo "$MATRIX" | jq '.include | length')" == "0" ]]; then
+            echo "::error::No services resolved to build"
+            exit 1
+          fi
+
+          echo "services=$SERVICES" >> $GITHUB_OUTPUT
+          echo "matrix=$MATRIX" >> $GITHUB_OUTPUT
+          echo "Building: $SERVICES"
+
+  build:
+    name: Build ${{ matrix.name }}
+    needs: plan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate tags
+        id: tags
+        run: |
+          # GHCR rejects uppercase in a path; a fork under a mixed-case owner
+          # would otherwise fail the push with an obscure error.
+          PREFIX=$(echo "${{ env.IMAGE_PREFIX }}" | tr '[:upper:]' '[:lower:]')
+          IMAGE="${{ env.REGISTRY }}/${PREFIX}/${{ matrix.name }}"
+          SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
+
+          # Always published. It names the commit, not a fixed image: a rebuild
+          # of the same commit produces a new digest and moves this tag.
+          TAGS="${IMAGE}:${SHORT_SHA}"
+
+          if [[ "${{ needs.plan.outputs.is-release }}" == "true" ]]; then
+            VERSION="${{ needs.plan.outputs.version }}"        # vX.Y.Z[-suffix]
+            TAGS="${TAGS}"$'\n'"${IMAGE}:${VERSION}"
+
+            # Only a plain vX.Y.Z moves the line tag. ${VERSION%.*} would
+            # derive "v0.1" from "v0.1.0-rc1" and quietly point the stable
+            # line at a prerelease.
+            if [[ "${{ needs.plan.outputs.is-prerelease }}" != "true" ]]; then
+              LINE="${VERSION%.*}"                             # vX.Y
+              TAGS="${TAGS}"$'\n'"${IMAGE}:${LINE}"
+            fi
+          fi
+
+          {
+            echo "tags<<EOF"
+            echo "$TAGS"
+            echo "EOF"
+          } >> $GITHUB_OUTPUT
+
+          # head_commit is absent on workflow_dispatch, so stamp the build here.
+          echo "date=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> $GITHUB_OUTPUT
+
+          echo "Tags:"
+          echo "$TAGS"
+
+      - name: Build and push service image
+        uses: docker/build-push-action@v5
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: ${{ steps.tags.outputs.tags }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            BUILD_TAG=${{ github.sha }}
+            BUILD_DATE=${{ steps.tags.outputs.date }}
+            BUILD_COMMIT=${{ github.sha }}
+            VERSION=${{ needs.plan.outputs.version }}
+
+  github-release:
+    name: Publish GitHub Release
+    needs: [plan, build]
+    # Only after the images exist: a release entry announcing a version whose
+    # build failed is worse than no entry.
+    if: needs.plan.outputs.is-release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # No checkout: gh works from GH_REPO, and there is nothing to upload.
+      # Deployment repositories read k8s/ and openapi/ as a kustomize remote
+      # base pinned to this tag, so the release carries no artifacts.
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          PRERELEASE: ${{ needs.plan.outputs.is-prerelease }}
+        run: |
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "Release $VERSION already exists; leaving it alone."
+            exit 0
+          fi
+
+          # --prerelease keeps a suffixed tag from being presented as the
+          # latest release, matching the rule that it never moves vX.Y.
+          args=(--verify-tag --generate-notes --title "$VERSION")
+          if [ "$PRERELEASE" = "true" ]; then
+            args+=(--prerelease)
+          fi
+
+          gh release create "$VERSION" "${args[@]}"
+
+  summary:
+    name: Build Summary
+    needs: [plan, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate summary
+        run: |
+          {
+            echo "## 📦 Release Build"
+            echo
+            echo "| | |"
+            echo "| --- | --- |"
+            echo "| Ref | \`${{ github.ref_name }}\` |"
+            echo "| Version | \`${{ needs.plan.outputs.version }}\` |"
+            echo "| Release tag | ${{ needs.plan.outputs.is-release }} |"
+            echo "| Commit | \`${{ github.sha }}\` |"
+            echo "| Result | ${{ needs.build.result }} |"
+            echo
+            echo "**Services**"
+            echo '```json'
+            # Empty when the plan job itself failed; don't fail the summary.
+            echo '${{ needs.plan.outputs.services }}' | jq . 2>/dev/null \
+              || echo '(planning failed)'
+            echo '```'
+          } >> $GITHUB_STEP_SUMMARY

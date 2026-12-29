@@ -1,0 +1,58 @@
+{
+  "title": "Staff Idea Board",
+  "subtitle": "Ideas & updates across KCLS",
+  "sort": {
+    "label": "Sort ideas",
+    "newest": "New",
+    "supported": "Top",
+    "discussed": "Most discussed",
+    "updated": "Recently updated",
+    "relevance": "Best match"
+  },
+  "filters": {
+    "label": "Filters",
+    "stage": "Filter by stage",
+    "allStages": "All stages",
+    "category": "Filter by category",
+    "allCategories": "All categories",
+    "following": "Following",
+    "hidden": "Include hidden",
+    "clear": "Clear filters",
+    "clearSearch": "Clear search"
+  },
+  "results": {
+    "count_one": "{{count}} idea",
+    "count_other": "{{count}} ideas",
+    "searching_one": "{{count}} idea matches “{{q}}”",
+    "searching_other": "{{count}} ideas match “{{q}}”"
+  },
+  "empty": {
+    "filtered": "No ideas match your search or filters.",
+    "none": "No ideas yet. Be the first to share one."
+  },
+  "mine": {
+    "title": "My ideas",
+    "subtitle": "The ideas you've shared, and the ones you follow.",
+    "tabs": "My ideas",
+    "tab": {
+      "submitted": "Submitted",
+      "following": "Following"
+    },
+    "empty": {
+      "submitted": "You haven't shared an idea yet.",
+      "following": "You're not following any ideas yet. Follow one from its page to hear of its progress and discussion."
+    },
+    "share": "Share an idea"
+  },
+  "card": {
+    "unknownAuthor": "Unknown author",
+    "hidden": "Hidden",
+    "supporters_one": "{{count}} supporter",
+    "supporters_other": "{{count}} supporters",
+    "supported": "You support this",
+    "comments_one": "{{count}} comment",
+    "comments_other": "{{count}} comments",
+    "departments": "Reviewing department",
+    "moreDepartments": "and {{count}} more"
+  }
+}

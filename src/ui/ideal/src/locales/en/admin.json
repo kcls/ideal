@@ -1,0 +1,95 @@
+{
+  "title": "Admin",
+  "subtitle": "IdeaL's categories, review departments and settings.",
+  "tabs": "Admin",
+  "tab": {
+    "categories": "Categories",
+    "departments": "Departments",
+    "settings": "Settings"
+  },
+  "unknownPerson": "Unknown",
+  "required": "This is required.",
+  "status": "Status",
+  "actions": "Actions",
+  "active": "Active",
+  "retired": "Retired",
+  "archived": "Archived",
+  "fields": {
+    "name": "Name",
+    "description": "Description (optional)"
+  },
+  "categories": {
+    "title": "Categories",
+    "intro": "What ideas are about. A retired category stays on its ideas but isn't offered for new ones.",
+    "add": "Add category",
+    "edit": "Edit {{name}}",
+    "order": "Display order",
+    "orderHint": "Lower numbers come first (0 to {{max}}).",
+    "orderError": "Use a whole number from 0 to {{max}}.",
+    "cover": "Cover image",
+    "uploadCover": "Upload image",
+    "replaceCover": "Replace image",
+    "removeCover": "Remove the cover image",
+    "active": "Offered for new ideas",
+    "saved": "Category saved."
+  },
+  "departments": {
+    "title": "Review departments",
+    "intro": "The teams that review ideas. Members need the ideal-reviewer role in Odo to open the review workspace; IdeaL doesn't check it when you add them.",
+    "add": "Add department",
+    "showArchived_one": "Show {{count}} archived department",
+    "showArchived_other": "Show {{count}} archived departments",
+    "hideArchived": "Hide archived departments",
+    "edit": "Edit {{name}}",
+    "active": "Reviewing ideas (unticked: archived)",
+    "saved": "Department saved.",
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members",
+    "noMembers": "No members yet.",
+    "find": "Add a member to {{department}}",
+    "roleHint": "Search by name, email or username. They need the ideal-reviewer role in Odo to review.",
+    "added": "{{name}} added.",
+    "remove": "Remove {{name}} from {{department}}",
+    "removeTitle": "Remove {{name}} from {{department}}?",
+    "removeBody": "Where none of an idea's reviewing departments still has them, they stop being its responsible manager.",
+    "removed": "Member removed.",
+    "removedManager_one": "Member removed. They were the responsible manager of {{count}} idea, now unassigned.",
+    "removedManager_other": "Member removed. They were the responsible manager of {{count}} ideas, now unassigned."
+  },
+  "people": {
+    "searching": "Searching…",
+    "none": "No one found.",
+    "failed": "The search failed. Try again.",
+    "add": "Add {{name}}",
+    "addShort": "Add"
+  },
+  "settings": {
+    "title": "Settings",
+    "intro": "The feasibility review's clock and the panel's usual meeting day.",
+    "save": "Save settings",
+    "saved": "Settings saved.",
+    "range": "Use a whole number from {{min}} to {{max}}.",
+    "feasibility_sla_days": {
+      "label": "Days for a feasibility review",
+      "hint": "The due date is this many days after review starts ({{min}} to {{max}})."
+    },
+    "feasibility_due_soon_days": {
+      "label": "Days before the due date that a review shows as due soon",
+      "hint": "{{min}} to {{max}}."
+    },
+    "weekday": {
+      "label": "The panel meets on"
+    },
+    "week": {
+      "label": "Which one in the month",
+      "hint": "The panel usually meets on the {{when}} {{day}} of the month.",
+      "options": {
+        "1": "first",
+        "2": "second",
+        "3": "third",
+        "4": "fourth",
+        "5": "last"
+      }
+    }
+  }
+}

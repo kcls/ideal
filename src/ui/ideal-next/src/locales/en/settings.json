@@ -1,0 +1,51 @@
+{
+  "title": "Settings",
+  "intro": "Settings are saved and apply right away.",
+  "sections": "Settings sections",
+  "deviceNote": "Applies right away.",
+  "saved": "Saved",
+  "nav": {
+    "display": "Display",
+    "accessibility": "Accessibility",
+    "notifications": "Notifications"
+  },
+  "display": {
+    "theme": "Mode",
+    "themes": {
+      "system": "System",
+      "systemHint": "Match this device",
+      "light": "Light",
+      "lightHint": "Dark text on light",
+      "dark": "Dark",
+      "darkHint": "Light text on dark"
+    },
+    "density": "Table density",
+    "comfortable": "Comfortable",
+    "comfortableHint": "More space between rows",
+    "compact": "Compact",
+    "compactHint": "Fit more rows on screen",
+    "reset": "Reset all settings",
+    "resetHint": "Return every setting on this device to its default.",
+    "resetConfirmTitle": "Reset all settings?",
+    "resetConfirmBody": "Mode, density, text size, motion and link settings on this device go back to their defaults. Your email setting stays as it is. This can't be undone.",
+    "resetConfirm": "Reset settings",
+    "resetDone": "Settings reset",
+    "resetDoneBody": "Every setting is back to its default."
+  },
+  "a11y": {
+    "textSize": "Text size",
+    "default": "Default",
+    "large": "Large",
+    "larger": "Larger",
+    "motion": "Reduce motion",
+    "motionHint": "Turn off animations and transitions. Your device's setting also applies.",
+    "underline": "Underline all links",
+    "underlineHint": "Includes navigation and card titles, not just links in text."
+  },
+  "notifications": {
+    "description": "IdeaL tells you here, under the bell, when something happens to an idea you've shared or follow. It can email you too.",
+    "email": "Email me as well",
+    "emailHint": "Each notification also goes to your work email.",
+    "saveFailed": "Your email setting couldn't be saved. Try again."
+  }
+}

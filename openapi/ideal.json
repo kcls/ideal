@@ -1,0 +1,4230 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "IdeaL",
+    "description": "IdeaL: KCLS's staff idea portal",
+    "license": {
+      "name": ""
+    },
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/ideal/attachment/add": {
+      "post": {
+        "tags": [
+          "attachments"
+        ],
+        "operationId": "add_attachment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddAttachmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The attachment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttachmentRow"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ATTACHMENT_EXISTS, TOO_MANY_ATTACHMENTS, or IDEA_LOCKED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/attachment/remove": {
+      "post": {
+        "tags": [
+          "attachments"
+        ],
+        "operationId": "remove_attachment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttachmentId"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Removed from the idea; the file stays in odo-asset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Done"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/category/create": {
+      "post": {
+        "tags": [
+          "reference"
+        ],
+        "operationId": "create_category",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryFields"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The new category",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryRow"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "CATEGORY_EXISTS: the name is taken, ignoring case"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/category/list": {
+      "post": {
+        "tags": [
+          "reference"
+        ],
+        "operationId": "list_categories",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListCategoriesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Categories in display order",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryList"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/category/update": {
+      "post": {
+        "tags": [
+          "reference"
+        ],
+        "operationId": "update_category",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCategoryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The category, as saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryRow"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "CATEGORY_CHANGED: changed since read; CATEGORY_EXISTS: the name is taken"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/comment/create": {
+      "post": {
+        "tags": [
+          "comments"
+        ],
+        "operationId": "create_comment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCommentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The new comment; its author now follows the idea",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentRow"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/comment/delete": {
+      "post": {
+        "tags": [
+          "comments"
+        ],
+        "operationId": "delete_comment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentId"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Deleted; its replies stay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Done"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/comment/hide": {
+      "post": {
+        "tags": [
+          "moderation"
+        ],
+        "operationId": "hide_comment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HideRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Hidden: a placeholder for everyone but moderators while it has replies",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Done"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ALREADY_HIDDEN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/comment/list": {
+      "post": {
+        "tags": [
+          "comments"
+        ],
+        "operationId": "list_comments",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListCommentsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "An idea's comments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentList"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/comment/restore": {
+      "post": {
+        "tags": [
+          "moderation"
+        ],
+        "operationId": "restore_comment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Visible again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Done"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "NOT_HIDDEN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/comment/update": {
+      "post": {
+        "tags": [
+          "comments"
+        ],
+        "operationId": "update_comment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCommentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The comment, as saved and marked edited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentRow"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/department/create": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "operationId": "create_department",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DepartmentFields"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The new department, without members",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepartmentRow"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "DEPARTMENT_EXISTS: the name is taken, ignoring case"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/department/list": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "list_departments",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListDepartmentsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Review departments and their members, by name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepartmentList"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/department/member/add": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "operationId": "add_member",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The department with its members; adding a member twice changes nothing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepartmentRow"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/department/member/remove": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "operationId": "remove_member",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The department with its members, and the ideas that lost their responsible manager",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberRemoved"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not a member"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/department/update": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "operationId": "update_department",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDepartmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The department, as saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepartmentRow"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "DEPARTMENT_CHANGED: changed since read; DEPARTMENT_EXISTS: the name is taken"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/goal/list": {
+      "post": {
+        "tags": [
+          "reference"
+        ],
+        "operationId": "list_goals",
+        "responses": {
+          "200": {
+            "description": "Strategic goals in display order, inactive ones included",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalList"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/idea/create": {
+      "post": {
+        "tags": [
+          "ideas"
+        ],
+        "operationId": "create_idea",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdeaFields"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The new idea, Submitted; its author follows it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdeaDetail"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/idea/follow": {
+      "post": {
+        "tags": [
+          "ideas"
+        ],
+        "operationId": "follow_idea",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FollowRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Whether the caller follows the idea",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowState"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/idea/get": {
+      "post": {
+        "tags": [
+          "ideas"
+        ],
+        "operationId": "get_idea",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdeaId"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The idea",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdeaDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such idea, withdrawn, or hidden from the caller"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/idea/hide": {
+      "post": {
+        "tags": [
+          "moderation"
+        ],
+        "operationId": "hide_idea",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HideRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Hidden from everyone but moderators",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Done"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ALREADY_HIDDEN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/idea/list": {
+      "post": {
+        "tags": [
+          "ideas"
+        ],
+        "operationId": "list_ideas",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListIdeasRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "One page of ideas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdeaPage"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/idea/restore": {
+      "post": {
+        "tags": [
+          "moderation"
+        ],
+        "operationId": "restore_idea",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Visible again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Done"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "NOT_HIDDEN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/idea/similar": {
+      "post": {
+        "tags": [
+          "ideas"
+        ],
+        "operationId": "similar_ideas",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimilarRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Up to five ideas with similar titles, closest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimilarIdeas"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/idea/support": {
+      "post": {
+        "tags": [
+          "ideas"
+        ],
+        "operationId": "support_idea",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The caller's support and the count",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportState"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/idea/timeline": {
+      "post": {
+        "tags": [
+          "ideas"
+        ],
+        "operationId": "timeline",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The idea's public timeline",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Timeline"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/idea/update": {
+      "post": {
+        "tags": [
+          "ideas"
+        ],
+        "operationId": "update_idea",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateIdeaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The idea, as saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdeaDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "IDEA_CHANGED: changed since read; IDEA_LOCKED: its author can't change it once it is under review"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/idea/withdraw": {
+      "post": {
+        "tags": [
+          "ideas"
+        ],
+        "operationId": "withdraw_idea",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdeaId"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Withdrawn: gone from every list and from idea/get",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Done"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "IDEA_LOCKED: only a Submitted idea can be withdrawn"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/me/get": {
+      "post": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "get_me",
+        "responses": {
+          "200": {
+            "description": "The caller, their IdeaL permissions and preferences",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/me/preferences/update": {
+      "post": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "update_preferences",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Preferences"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The caller's preferences, as saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preferences"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/feasibility/save": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "save_feasibility",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveFeasibilityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The summary, as saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeasibilitySummary"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "FEASIBILITY_CHANGED, or the idea isn't at a stage that takes one"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/get": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "get_review",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewId"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The idea's review",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewDetail"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/history": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "history",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewId"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Every change to the idea",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/manager": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "set_manager",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManagerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The responsible manager is set",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Updated"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/message/create": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "create_message",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The message",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageRow"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/message/list": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "list_messages",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewId"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The reviewers' private discussion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageList"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/note/add": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "add_note",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddNoteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The note, on the idea's public timeline",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusNote"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/note/remove": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "remove_note",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteId"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Removed from the timeline",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Done"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/panel-decision": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "panel_decision",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PanelDecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The decision is recorded and the idea moves on",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageChanged"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "TRANSITION_NOT_ALLOWED: not in panel review; IDEA_CHANGED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/queue": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "queue",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewQueueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "One page of the review queue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewQueuePage"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/route": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "route",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Routed; a responsible manager outside the new departments is cleared",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Updated"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/scoping/save": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "save_scoping",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveScopingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The plan, as saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScopingPlan"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "SCOPING_CHANGED, or the idea isn't in scoping or implementation"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/tracking": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "update_tracking",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrackingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The tracking fields are saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Updated"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/review/transition": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "operationId": "transition",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransitionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The idea's new stage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageChanged"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "TRANSITION_NOT_ALLOWED, TRANSITION_NOT_READY (a need is missing), or IDEA_CHANGED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/settings/get": {
+      "post": {
+        "tags": [
+          "settings"
+        ],
+        "operationId": "get_settings",
+        "responses": {
+          "200": {
+            "description": "IdeaL's settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ideal/settings/update": {
+      "post": {
+        "tags": [
+          "settings"
+        ],
+        "operationId": "update_settings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSettingsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The settings, as saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "SETTINGS_CHANGED: changed since the caller read them"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AddAttachmentRequest": {
+        "type": "object",
+        "required": [
+          "idea_id",
+          "file_uuid"
+        ],
+        "properties": {
+          "file_uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The uuid odo-asset returned for the upload."
+          },
+          "idea_id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AddNoteRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "body"
+        ],
+        "properties": {
+          "body": {
+            "type": "string",
+            "description": "Public: everyone who can read the idea sees it on its timeline."
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AttachmentId": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AttachmentRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "file_uuid",
+          "filename",
+          "content_type",
+          "size_bytes",
+          "uploaded_by",
+          "created_at"
+        ],
+        "properties": {
+          "content_type": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "file_uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The odo-asset file: fetch it from odo-asset by this uuid."
+          },
+          "filename": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "uploaded_by": {
+            "$ref": "#/components/schemas/UserRef"
+          }
+        }
+      },
+      "CategoryFields": {
+        "type": "object",
+        "description": "What an admin sets on a category. An update sends every field.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "cover_file_uuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "An image uploaded to odo-asset as a category cover (`entity_type`\n\"category\", `category` \"photo\"), or null for none."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display_order": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Lower first (0-9999); ties by name."
+          },
+          "is_active": {
+            "type": "boolean",
+            "description": "Inactive categories aren't offered for new ideas."
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "CategoryList": {
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoryRow"
+            }
+          }
+        }
+      },
+      "CategoryRef": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "cover_file_uuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "odo-asset file to show as the idea's cover."
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "CategoryRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "display_order",
+          "is_active",
+          "updated_at"
+        ],
+        "properties": {
+          "cover_file_uuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "odo-asset file shown as the cover of this category's ideas."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display_order": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "For `category/update`."
+          }
+        }
+      },
+      "CommentId": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CommentList": {
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommentRow"
+            },
+            "description": "Oldest first; replies follow in the same order, under `parent_id`."
+          }
+        }
+      },
+      "CommentRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "created_at",
+          "deleted",
+          "hidden",
+          "can_edit"
+        ],
+        "properties": {
+          "author": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UserRef",
+                "description": "Null on a placeholder."
+              }
+            ]
+          },
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Null on a placeholder."
+          },
+          "can_edit": {
+            "type": "boolean",
+            "description": "Whether the caller may edit or delete it."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deleted": {
+            "type": "boolean"
+          },
+          "edited_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "Hidden by a moderator. Moderators still see the body."
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "moderation": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Moderation",
+                "description": "Why it is hidden; moderators only."
+              }
+            ]
+          },
+          "parent_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The thread's root comment; null for a root."
+          }
+        }
+      },
+      "CreateCommentRequest": {
+        "type": "object",
+        "required": [
+          "idea_id",
+          "body"
+        ],
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "idea_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "parent_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The comment replied to. A reply to a reply joins its root's thread."
+          }
+        }
+      },
+      "CreateMessageRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "body"
+        ],
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "DepartmentFields": {
+        "type": "object",
+        "description": "What an admin sets on a department. An update sends every field.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_active": {
+            "type": "boolean",
+            "description": "An archived department takes no new routings; ideas already routed\nto it keep it."
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "DepartmentList": {
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DepartmentRow"
+            }
+          }
+        }
+      },
+      "DepartmentRef": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "DepartmentRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "is_active",
+          "members",
+          "mine",
+          "updated_at"
+        ],
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserRef"
+            }
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "Whether the caller is a member."
+          },
+          "name": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "For `department/update`."
+          }
+        }
+      },
+      "Done": {
+        "type": "object",
+        "required": [
+          "success"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DueFilter": {
+        "type": "string",
+        "enum": [
+          "overdue",
+          "due_soon"
+        ]
+      },
+      "DueStatus": {
+        "type": "string",
+        "description": "Where a feasibility review stands against its due date.",
+        "enum": [
+          "overdue",
+          "due_soon"
+        ]
+      },
+      "EntryKind": {
+        "type": "string",
+        "enum": [
+          "submitted",
+          "stage",
+          "panel_decision",
+          "pathway",
+          "note"
+        ]
+      },
+      "FeasibilitySummary": {
+        "type": "object",
+        "required": [
+          "feasibility",
+          "cost",
+          "security",
+          "resources",
+          "created_by",
+          "updated_by",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "cost": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_by": {
+            "$ref": "#/components/schemas/UserRef"
+          },
+          "feasibility": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resources": {
+            "type": "string"
+          },
+          "security": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_by": {
+            "$ref": "#/components/schemas/UserRef"
+          }
+        }
+      },
+      "FollowRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "following"
+        ],
+        "properties": {
+          "following": {
+            "type": "boolean",
+            "description": "true to follow (notifications about it), false to stop."
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "FollowState": {
+        "type": "object",
+        "required": [
+          "following"
+        ],
+        "properties": {
+          "following": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GoalList": {
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GoalRow"
+            }
+          }
+        }
+      },
+      "GoalRef": {
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "label"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      },
+      "GoalRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "label",
+          "display_order",
+          "is_active"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "display_order": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      },
+      "HideRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The idea's, or the comment's."
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For moderators only; required when the reason is `other`."
+          },
+          "notify_author": {
+            "type": "boolean",
+            "description": "Tell the author it was hidden, and why (the reason, not the note)."
+          },
+          "reason": {
+            "type": "string",
+            "description": "One of the reasons (`not_appropriate`, `off_topic`, `satirical`,\n`targeting_individual`, `foul_language`, `confidential`, `spam`,\n`duplicate`, `other`)."
+          }
+        }
+      },
+      "History": {
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoryRow"
+            },
+            "description": "Oldest first."
+          }
+        }
+      },
+      "HistoryRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "created_at"
+        ],
+        "properties": {
+          "actor": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UserRef",
+                "description": "Null for the system."
+              }
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "department": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/DepartmentRef"
+              }
+            ]
+          },
+          "detail": {
+            "description": "What the kind needs to render (the fields an edit changed, ...)."
+          },
+          "from_stage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The internal note (e.g. why it returned to intake)."
+          },
+          "to_stage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "IdeaDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/IdeaSummary"
+          },
+          {
+            "type": "object",
+            "required": [
+              "goals",
+              "stage_entered_at",
+              "attachments",
+              "following",
+              "can_edit",
+              "can_withdraw"
+            ],
+            "properties": {
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AttachmentRow"
+                }
+              },
+              "beneficiary": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "can_edit": {
+                "type": "boolean",
+                "description": "Whether the caller may edit it, or withdraw it (the API checks)."
+              },
+              "can_withdraw": {
+                "type": "boolean"
+              },
+              "details": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "est_completion": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "est_start": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "following": {
+                "type": "boolean",
+                "description": "Whether the caller follows it."
+              },
+              "goals": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/GoalRef"
+                }
+              },
+              "implementation_path": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "moderation": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Moderation",
+                    "description": "Why it is hidden, when it is: only moderators see a hidden idea."
+                  }
+                ]
+              },
+              "next_step_on": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "description": "When the next step is expected."
+              },
+              "problem_opportunity": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "project_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "responsible_manager": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UserRef",
+                    "description": "The manager responsible for its feasibility review and scoping."
+                  }
+                ]
+              },
+              "stage_entered_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        ],
+        "description": "One idea, in full."
+      },
+      "IdeaFields": {
+        "type": "object",
+        "description": "What a submitter fills in. An update sends every field.",
+        "required": [
+          "title",
+          "summary",
+          "category_id",
+          "impact_org_unit"
+        ],
+        "properties": {
+          "beneficiary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "details": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "goal_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "impact_org_unit": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The org unit where it would start: the root for system-wide, a\nRegion, or a single location."
+          },
+          "problem_opportunity": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "IdeaId": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "IdeaPage": {
+        "type": "object",
+        "description": "One page of ideas.",
+        "required": [
+          "rows",
+          "total"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdeaSummary"
+            },
+            "description": "The rows on this page."
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Total rows matching the filter, ignoring limit/offset."
+          }
+        }
+      },
+      "IdeaSort": {
+        "type": "string",
+        "description": "How a list is ordered.",
+        "enum": [
+          "newest",
+          "updated",
+          "supported",
+          "discussed",
+          "relevance"
+        ]
+      },
+      "IdeaSummary": {
+        "type": "object",
+        "description": "An idea in a list.",
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "category",
+          "stage",
+          "impact",
+          "departments",
+          "author",
+          "support_count",
+          "comment_count",
+          "supported",
+          "hidden",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "author": {
+            "$ref": "#/components/schemas/UserRef"
+          },
+          "category": {
+            "$ref": "#/components/schemas/CategoryRef"
+          },
+          "comment_count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Visible comments."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "departments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoutedDepartment"
+            },
+            "description": "The departments reviewing it, the primary first."
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "Only moderators see hidden ideas, and only with `include_hidden`."
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "impact": {
+            "$ref": "#/components/schemas/OrgUnitRef",
+            "description": "Where it would start; the root means system-wide."
+          },
+          "stage": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "support_count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "supported": {
+            "type": "boolean",
+            "description": "Whether the caller supports it."
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ListCategoriesRequest": {
+        "type": "object",
+        "properties": {
+          "include_inactive": {
+            "type": "boolean",
+            "description": "Include inactive categories, which existing ideas may still name."
+          }
+        }
+      },
+      "ListCommentsRequest": {
+        "type": "object",
+        "required": [
+          "idea_id"
+        ],
+        "properties": {
+          "idea_id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ListDepartmentsRequest": {
+        "type": "object",
+        "properties": {
+          "include_inactive": {
+            "type": "boolean",
+            "description": "Include archived departments, which older ideas may still name."
+          }
+        }
+      },
+      "ListIdeasRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Page"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "area": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid",
+                "description": "Ideas whose area of impact is this org unit or one below it."
+              },
+              "category_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int32"
+              },
+              "following": {
+                "type": "boolean",
+                "description": "Only ideas the caller follows."
+              },
+              "include_hidden": {
+                "type": "boolean",
+                "description": "Moderators only: include hidden ideas."
+              },
+              "mine": {
+                "type": "boolean",
+                "description": "Only the caller's own ideas."
+              },
+              "q": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Words to search for in titles, summaries and details\n(websearch syntax: \"quoted phrases\", -excluded, or)."
+              },
+              "sort_by": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/IdeaSort"
+                  }
+                ]
+              },
+              "stages": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Any of these stages."
+              }
+            }
+          }
+        ]
+      },
+      "ManagerRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "updated_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "responsible_manager": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "A member of a reviewing department, or null to clear it."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "MeResponse": {
+        "type": "object",
+        "required": [
+          "user_uuid",
+          "permissions",
+          "preferences",
+          "time_zone"
+        ],
+        "properties": {
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "From odo-auth; null when it couldn't be looked up."
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IdeaL permissions the caller holds (`ideal.*`), for the UI to\nshow what applies. The API checks each one itself."
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preferences"
+          },
+          "time_zone": {
+            "type": "string",
+            "description": "The organisation's IANA time zone, which \"today\" and due dates\nuse: for showing dates as the API reckons them."
+          },
+          "user_uuid": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "MemberRemoved": {
+        "type": "object",
+        "required": [
+          "department",
+          "cleared_manager"
+        ],
+        "properties": {
+          "cleared_manager": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "Open ideas the member was responsible manager of, and no longer is:\nnone of the departments reviewing them has them now (TODO Q25)."
+          },
+          "department": {
+            "$ref": "#/components/schemas/DepartmentRow"
+          }
+        }
+      },
+      "MemberRequest": {
+        "type": "object",
+        "required": [
+          "department_id",
+          "user_uuid"
+        ],
+        "properties": {
+          "department_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "user_uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "An Odo user (`user/search` in odo-auth finds them)."
+          }
+        }
+      },
+      "MessageList": {
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessageRow"
+            },
+            "description": "Oldest first."
+          }
+        }
+      },
+      "MessageRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "author",
+          "body",
+          "created_at"
+        ],
+        "properties": {
+          "author": {
+            "$ref": "#/components/schemas/UserRef"
+          },
+          "body": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Moderation": {
+        "type": "object",
+        "description": "Why and by whom something was hidden. Only moderators see it.",
+        "required": [
+          "reason",
+          "hidden_by",
+          "hidden_at"
+        ],
+        "properties": {
+          "hidden_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "hidden_by": {
+            "$ref": "#/components/schemas/UserRef"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The moderator's note, for moderators."
+          },
+          "reason": {
+            "type": "string",
+            "description": "One of the reasons (`not_appropriate`, `off_topic`, ...)."
+          }
+        }
+      },
+      "Move": {
+        "type": "object",
+        "required": [
+          "to_stage",
+          "who",
+          "needs"
+        ],
+        "properties": {
+          "needs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Need"
+            }
+          },
+          "to_stage": {
+            "type": "string"
+          },
+          "who": {
+            "$ref": "#/components/schemas/Who"
+          }
+        }
+      },
+      "Need": {
+        "type": "string",
+        "description": "What a move needs, beyond who makes it.",
+        "enum": [
+          "department",
+          "feasibility_summary",
+          "pathway",
+          "reason",
+          "public_reason"
+        ]
+      },
+      "NoteId": {
+        "type": "object",
+        "required": [
+          "note_id"
+        ],
+        "properties": {
+          "note_id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "OrgUnitRef": {
+        "type": "object",
+        "description": "An org unit, as a response shows one.",
+        "required": [
+          "uuid",
+          "is_root"
+        ],
+        "properties": {
+          "is_root": {
+            "type": "boolean",
+            "description": "The root unit: an idea's area of impact is then system-wide."
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "From odo-org; null when it couldn't be looked up."
+          },
+          "uuid": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "Page": {
+        "type": "object",
+        "description": "Standard pagination inputs for admin list endpoints. Flatten this into a\nper-resource request struct alongside that resource's own filter fields:\n\n```ignore\n#[derive(Deserialize, ToSchema)]\npub struct ListThingsRequest {\n    #[serde(default)]\n    search: Option<String>,\n    #[serde(flatten)]\n    page: Page,\n}\n```",
+        "properties": {
+          "limit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "offset": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "PanelDecisionRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "updated_at",
+          "outcome",
+          "rationale"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "meeting_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "The panel meeting's date."
+          },
+          "outcome": {
+            "type": "string",
+            "description": "approved, revisions_requested, closed_criteria,\nclosed_not_feasible or closed_referred_out."
+          },
+          "rationale": {
+            "type": "string",
+            "description": "Why; public, on the idea's timeline."
+          },
+          "scores": {
+            "$ref": "#/components/schemas/Scores"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PanelDecisionRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "outcome",
+          "rationale",
+          "scores",
+          "decided_by",
+          "decided_at"
+        ],
+        "properties": {
+          "decided_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decided_by": {
+            "$ref": "#/components/schemas/UserRef"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "meeting_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "scores": {
+            "$ref": "#/components/schemas/Scores"
+          }
+        }
+      },
+      "Preferences": {
+        "type": "object",
+        "required": [
+          "email_notifications"
+        ],
+        "properties": {
+          "email_notifications": {
+            "type": "boolean",
+            "description": "Send IdeaL's notifications by email as well as in the app."
+          }
+        }
+      },
+      "QueueRow": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/IdeaSummary"
+          },
+          {
+            "type": "object",
+            "required": [
+              "priority",
+              "stage_entered_at"
+            ],
+            "properties": {
+              "due_status": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DueStatus",
+                    "description": "Only for an idea in feasibility review."
+                  }
+                ]
+              },
+              "feasibility_due_on": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "priority": {
+                "type": "string"
+              },
+              "responsible_manager": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UserRef"
+                  }
+                ]
+              },
+              "stage_entered_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        ]
+      },
+      "QueueScope": {
+        "type": "string",
+        "enum": [
+          "mine",
+          "intake",
+          "all"
+        ]
+      },
+      "QueueSort": {
+        "type": "string",
+        "enum": [
+          "due",
+          "waiting",
+          "newest"
+        ]
+      },
+      "RestoreRequest": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The idea's, or the comment's."
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why, for the history."
+          }
+        }
+      },
+      "ReviewDetail": {
+        "type": "object",
+        "description": "One idea, as its reviewers see it.",
+        "required": [
+          "idea",
+          "priority",
+          "routings",
+          "decisions",
+          "notes",
+          "moves",
+          "role"
+        ],
+        "properties": {
+          "decisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PanelDecisionRow"
+            },
+            "description": "Oldest first."
+          },
+          "due_status": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/DueStatus"
+              }
+            ]
+          },
+          "feasibility": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/FeasibilitySummary"
+              }
+            ]
+          },
+          "feasibility_due_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "idea": {
+            "$ref": "#/components/schemas/IdeaDetail"
+          },
+          "moves": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Move"
+            },
+            "description": "The stage changes the caller may make (`review/transition`)."
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatusNote"
+            },
+            "description": "The public notes, oldest first."
+          },
+          "priority": {
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/RoleView"
+          },
+          "routings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoutingRow"
+            }
+          },
+          "scoping": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ScopingPlan"
+              }
+            ]
+          }
+        }
+      },
+      "ReviewId": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ReviewQueuePage": {
+        "type": "object",
+        "description": "One page of the review queue.",
+        "required": [
+          "rows",
+          "total"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QueueRow"
+            },
+            "description": "The rows on this page."
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Total rows matching the filter, ignoring limit/offset."
+          }
+        }
+      },
+      "ReviewQueueRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Page"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "department_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int32"
+              },
+              "due": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DueFilter",
+                    "description": "Feasibility reviews overdue, or due soon."
+                  }
+                ]
+              },
+              "scope": {
+                "$ref": "#/components/schemas/QueueScope"
+              },
+              "sort_by": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/QueueSort"
+                  }
+                ]
+              },
+              "stages": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Any of these stages. Default: the open stages (intake: Submitted)."
+              }
+            }
+          }
+        ]
+      },
+      "RoleView": {
+        "type": "object",
+        "required": [
+          "director",
+          "routed_member"
+        ],
+        "properties": {
+          "director": {
+            "type": "boolean"
+          },
+          "routed_member": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RouteRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "updated_at",
+          "department_ids"
+        ],
+        "properties": {
+          "department_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "The reviewing departments, the primary first. Empty only while the\nidea is Submitted."
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RoutedDepartment": {
+        "type": "object",
+        "description": "A department as an idea shows it.",
+        "required": [
+          "id",
+          "name",
+          "is_primary"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "is_primary": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "RoutingRow": {
+        "type": "object",
+        "required": [
+          "department",
+          "routed_by",
+          "routed_at"
+        ],
+        "properties": {
+          "department": {
+            "$ref": "#/components/schemas/RoutedDepartment"
+          },
+          "routed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "routed_by": {
+            "$ref": "#/components/schemas/UserRef"
+          }
+        }
+      },
+      "SaveFeasibilityRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "feasibility",
+          "cost",
+          "security",
+          "resources"
+        ],
+        "properties": {
+          "cost": {
+            "type": "string"
+          },
+          "feasibility": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "recommendation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resources": {
+            "type": "string"
+          },
+          "security": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The summary's `updated_at` as read; null if there was none."
+          }
+        }
+      },
+      "SaveScopingRequest": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "budget_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "change_management": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dependencies_risks": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "equity_accessibility": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pilot_design": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resource_needs": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "success_metrics": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "testing_scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The plan's `updated_at` as read; null if there was none."
+          }
+        }
+      },
+      "ScopingPlan": {
+        "type": "object",
+        "required": [
+          "created_by",
+          "updated_by",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "budget_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "change_management": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_by": {
+            "$ref": "#/components/schemas/UserRef"
+          },
+          "dependencies_risks": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "equity_accessibility": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pilot_design": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resource_needs": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "success_metrics": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "testing_scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_by": {
+            "$ref": "#/components/schemas/UserRef"
+          }
+        }
+      },
+      "Scores": {
+        "type": "object",
+        "description": "The panel's criteria scores, 1-5 each.",
+        "properties": {
+          "alignment": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "cost": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "equity": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "impact": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "risk": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "scalability": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "Settings": {
+        "type": "object",
+        "required": [
+          "feasibility_sla_days",
+          "feasibility_due_soon_days",
+          "panel_default_weekday",
+          "panel_default_week_of_month"
+        ],
+        "properties": {
+          "feasibility_due_soon_days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many days before its due date a review shows as due soon\n(0-60)."
+          },
+          "feasibility_sla_days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Days a responsible manager has for a feasibility review (1-365)."
+          },
+          "panel_default_week_of_month": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Which occurrence of that weekday in the month: 1-4, or 5 for the\nlast."
+          },
+          "panel_default_weekday": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Day of the week the criteria panel usually meets: 0 = Sunday ...\n6 = Saturday."
+          }
+        }
+      },
+      "SettingsResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Settings"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "updated_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time",
+                "description": "When any of them last changed; send it back with an update."
+              }
+            }
+          }
+        ]
+      },
+      "SimilarIdea": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "stage",
+          "score"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "score": {
+            "type": "number",
+            "format": "float",
+            "description": "Trigram similarity of the titles, 0-1."
+          },
+          "stage": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "SimilarIdeas": {
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SimilarIdea"
+            }
+          }
+        }
+      },
+      "SimilarRequest": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "exclude_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "An idea to leave out (the one being edited)."
+          },
+          "title": {
+            "type": "string",
+            "description": "The title being typed."
+          }
+        }
+      },
+      "StageChanged": {
+        "type": "object",
+        "required": [
+          "stage",
+          "updated_at"
+        ],
+        "properties": {
+          "feasibility_due_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "Set on entering feasibility review."
+          },
+          "stage": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "StatusNote": {
+        "type": "object",
+        "required": [
+          "id",
+          "stage",
+          "body",
+          "author",
+          "created_at"
+        ],
+        "properties": {
+          "author": {
+            "$ref": "#/components/schemas/UserRef"
+          },
+          "body": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stage": {
+            "type": "string",
+            "description": "The stage the idea was in when it was written."
+          }
+        }
+      },
+      "SupportRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "supported"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "supported": {
+            "type": "boolean",
+            "description": "true to support, false to withdraw support. Repeating either is a\nno-op."
+          }
+        }
+      },
+      "SupportState": {
+        "type": "object",
+        "required": [
+          "supported",
+          "support_count"
+        ],
+        "properties": {
+          "support_count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "supported": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Timeline": {
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineEntry"
+            },
+            "description": "Oldest first."
+          }
+        }
+      },
+      "TimelineEntry": {
+        "type": "object",
+        "required": [
+          "kind",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "author": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/UserRef"
+              }
+            ]
+          },
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "implementation_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "$ref": "#/components/schemas/EntryKind"
+          },
+          "outcome": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rationale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "TimelineRequest": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "TrackingRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "updated_at",
+          "priority"
+        ],
+        "properties": {
+          "est_completion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "est_start": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Free text, as shown (\"Q3 2026\")."
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "implementation_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Only while in implementation; changes the pathway chosen there."
+          },
+          "next_step_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "When the next step is expected (shown publicly)."
+          },
+          "priority": {
+            "type": "string",
+            "description": "high, medium or low."
+          },
+          "project_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The project's own tracker; https only."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TransitionRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "updated_at",
+          "to_stage"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "implementation_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Required to move to implementation: pilot, full, research, grant\nor parking_lot."
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The internal reason, for the history (required to return an idea\nto intake or reopen it)."
+          },
+          "public_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A note for the idea's public timeline (required to close it)."
+          },
+          "to_stage": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The idea's `updated_at` as the caller read it."
+          }
+        }
+      },
+      "UpdateCategoryRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CategoryFields"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "updated_at"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "The `updated_at` the caller read; refused (`CATEGORY_CHANGED`) if\nthe category has changed since."
+              }
+            }
+          }
+        ]
+      },
+      "UpdateCommentRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "body"
+        ],
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "UpdateDepartmentRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/DepartmentFields"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "updated_at"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "The `updated_at` the caller read; refused (`DEPARTMENT_CHANGED`) if\nthe department has changed since."
+              }
+            }
+          }
+        ]
+      },
+      "UpdateIdeaRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/IdeaFields"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "updated_at"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "The `updated_at` the caller read; refused (`IDEA_CHANGED`) if the\nidea has changed since."
+              }
+            }
+          }
+        ]
+      },
+      "UpdateSettingsRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Settings"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "updated_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time",
+                "description": "The `updated_at` the caller read. The update is refused\n(`SETTINGS_CHANGED`) if the settings have changed since."
+              }
+            }
+          }
+        ]
+      },
+      "Updated": {
+        "type": "object",
+        "required": [
+          "updated_at"
+        ],
+        "properties": {
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The idea's new `updated_at`, for the next write."
+          }
+        }
+      },
+      "UserRef": {
+        "type": "object",
+        "description": "A user, as a response shows one.",
+        "required": [
+          "uuid"
+        ],
+        "properties": {
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "From odo-auth; null when it couldn't be looked up."
+          },
+          "uuid": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "Who": {
+        "type": "string",
+        "description": "Who may make a move.",
+        "enum": [
+          "director",
+          "reviewer"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ]
+}

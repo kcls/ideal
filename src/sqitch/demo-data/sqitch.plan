@@ -1,0 +1,5 @@
+%syntax-version=1.0.0
+%project=ideal-demo
+%uri=https://github.com/kcls/ideal-demo
+
+001_demo_departments [ideal:002_seed] 2026-11-25T19:28:54Z Bill Erickson <berickxx@gmail.com> # Sample review departments for demos and the e2e suites

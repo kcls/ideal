@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: ui-ideal
+    part-of: odo
+    version: v1
+  name: ui-ideal
+  namespace: odo-pub
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ui-ideal
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: ui-ideal
+        component: ui-ideal
+        part-of: odo
+        version: v1
+    spec:
+      containers:
+        - env:
+            # URL path the SPA is served under; "/" serves it at the
+            # host root. Keep the HTTPRoute in step with it.
+            - name: IDEAL_BASE_PATH
+              value: /ideal
+          image: localhost:32000/ui-ideal:latest
+          imagePullPolicy: Always
+          livenessProbe:
+            httpGet:
+              path: /ideal/
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          name: ui-ideal
+          ports:
+            - containerPort: 8080
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /ideal/
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          resources:
+            limits:
+              cpu: 200m
+              memory: 128Mi
+            requests:
+              cpu: 20m
+              memory: 32Mi

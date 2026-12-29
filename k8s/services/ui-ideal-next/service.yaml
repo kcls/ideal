@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: ui-ideal-next
+    part-of: odo
+    version: v1
+  name: ui-ideal-next
+  namespace: odo-pub
+spec:
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8080
+  selector:
+    app: ui-ideal-next
+    version: v1
+  type: ClusterIP

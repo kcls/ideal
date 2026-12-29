@@ -1,0 +1,67 @@
+{
+  "appName": "IdeaL",
+  "skipToContent": "Skip to main content",
+  "close": "Close",
+  "cancel": "Cancel",
+  "loading": "Loading",
+  "more": "More",
+  "notifications": "Notifications",
+  "pageTitle": "{{page}} – IdeaL",
+  "footer": "Sample interface for design review. Sign-in and work locations are real; everything else is fictional and stays in this browser.",
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous",
+    "previousLabel": "Go to previous page",
+    "next": "Next",
+    "nextLabel": "Go to next page",
+    "morePages": "More pages",
+    "page": "Page {{page}}",
+    "position": "Page {{page}} of {{pages}}"
+  },
+  "version": "v{{version}}",
+  "actions": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "remove": "Remove"
+  },
+  "stages": {
+    "submitted": "Submitted",
+    "feasibility_review": "Feasibility Review",
+    "panel_review": "Panel Review",
+    "revisions_requested": "Revisions Requested",
+    "scoping": "Scoping & Planning",
+    "implementation": "Implementation",
+    "launched": "Launched",
+    "closed_criteria": "Closed — Did Not Meet Criteria",
+    "closed_not_feasible": "Closed — Not Feasible",
+    "closed_referred_out": "Closed — Referred Out"
+  },
+  "stepper": {
+    "step": "step {{step}} of {{total}}"
+  },
+  "unknownPerson": "Unknown",
+  "errors": {
+    "unexpected": "An unexpected error occurred.",
+    "unsupportedFile": "{{name}} can't be attached. Files may be: {{types}}.",
+    "status": {
+      "badRequest": "The request was invalid. Check your input and try again.",
+      "forbidden": "You don't have permission to do that.",
+      "notFound": "That item no longer exists. It may have been changed by someone else.",
+      "conflict": "That change conflicts with the current state. Refresh and try again.",
+      "tooLarge": "That file is too large to upload.",
+      "server": "Something went wrong on the server. Please try again.",
+      "other": "The request could not be completed.",
+      "unreachable": "IdeaL couldn't be reached. Check your connection and try again."
+    },
+    "codes": {
+      "PERMISSION_DENIED": "You don't have permission to do that.",
+      "IDEA_CHANGED": "Someone changed this idea since you opened it. Reload the page to see their changes, then make yours again.",
+      "IDEA_LOCKED": "This idea is under review, so its author can no longer change it.",
+      "COMMENT_HIDDEN": "A moderator has hidden this comment, so it can't be changed.",
+      "ATTACHMENT_EXISTS": "That file is already attached.",
+      "TOO_MANY_ATTACHMENTS": "An idea can have at most 10 attachments."
+    }
+  }
+}
