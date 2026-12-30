@@ -12,6 +12,7 @@
   "settings": "Settings",
   "settingsDisplay": "Display settings",
   "settingsAccessibility": "Accessibility settings",
+  "settingsLocation": "Work location settings",
   "settingsNotifications": "Notification settings",
   "notFound": "Page not found",
   "account": "{{initials}}, account menu for {{name}}",

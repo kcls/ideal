@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { PageHeading } from "@/components/page-heading"
 import { cn } from "@/lib/utils"
 
-const SECTIONS = ["display", "accessibility", "notifications"] as const
+const SECTIONS = ["display", "accessibility", "location", "notifications"] as const
 
 export default function SettingsLayout() {
   const { t } = useTranslation("settings")

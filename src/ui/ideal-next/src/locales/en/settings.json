@@ -7,6 +7,7 @@
   "nav": {
     "display": "Display",
     "accessibility": "Accessibility",
+    "location": "Work location",
     "notifications": "Notifications"
   },
   "display": {
@@ -47,5 +48,12 @@
     "email": "Email me as well",
     "emailHint": "Each notification also goes to your work email.",
     "saveFailed": "Your email setting couldn't be saved. Try again."
+  },
+  "location": {
+    "label": "Working location",
+    "note": "Applies to this sign-in right away. This device starts your next sign-in there.",
+    "hint": "Set automatically. Change it only if you're working somewhere else today.",
+    "unavailable": "The list of locations couldn't be loaded. Try again later.",
+    "switchFailed": "Your location couldn't be changed. Try again."
   }
 }

@@ -71,6 +71,7 @@ export const routes: RouteObject[] = [
                       { index: true, loader: () => redirect("/settings/display") },
                       { path: "display", handle: { titleKey: "settingsDisplay" }, lazy: () => import("@/pages/settings/display").then((m) => ({ Component: m.default })) },
                       { path: "accessibility", handle: { titleKey: "settingsAccessibility" }, lazy: () => import("@/pages/settings/accessibility").then((m) => ({ Component: m.default })) },
+                      { path: "location", handle: { titleKey: "settingsLocation" }, lazy: () => import("@/pages/settings/location").then((m) => ({ Component: m.default, loader: m.loader })) },
                       { path: "notifications", handle: { titleKey: "settingsNotifications" }, lazy: () => import("@/pages/settings/notifications").then((m) => ({ Component: m.default })) },
                     ],
                   },
