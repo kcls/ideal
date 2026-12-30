@@ -1,10 +1,11 @@
 import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
-import { isRouteErrorResponse, Link, useRouteError } from "react-router"
+import { isRouteErrorResponse, Link, useLocation, useRouteError } from "react-router"
 import { FileQuestionIcon, LockIcon, MapPinIcon, TriangleAlertIcon, type LucideIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import type { Refusal } from "@/odo/permissions"
+import { session, useCurrentUser } from "@/odo/session"
 
 export function RouteError() {
   const { t } = useTranslation("odo")
@@ -15,9 +16,21 @@ export function RouteError() {
       return <ErrorState icon={MapPinIcon} title={t("errors.noLocationTitle")} body={t("errors.noLocationBody")} action={<LocationLink label={t("errors.chooseLocation")} />} />
     }
     if (refusal === "not-here") {
-      return <ErrorState icon={LockIcon} title={t("errors.forbiddenTitle")} body={t("errors.forbiddenHereBody")} action={<LocationLink label={t("errors.changeLocation")} />} />
+      return (
+        <ErrorState
+          icon={LockIcon}
+          title={t("errors.forbiddenTitle")}
+          body={t("errors.forbiddenHereBody")}
+          action={
+            <>
+              <LocationLink label={t("errors.changeLocation")} />
+              <SignOutButton />
+            </>
+          }
+        />
+      )
     }
-    return <ErrorState icon={LockIcon} title={t("errors.forbiddenTitle")} body={t("errors.forbiddenBody")} />
+    return <ErrorState icon={LockIcon} title={t("errors.forbiddenTitle")} body={t("errors.forbiddenBody")} action={<SignOutButton />} />
   }
   if (isRouteErrorResponse(error) && error.status === 404) {
     return <ErrorState icon={FileQuestionIcon} title={t("errors.notFoundTitle")} body={t("errors.notFoundBody")} />
@@ -33,6 +46,21 @@ function LocationLink({ label }: { label: string }) {
   )
 }
 
+/**
+ * Where a refusal says the account lacks the permission: another account may hold it.
+ * Signing out opens the sign-in page (start.ts).
+ */
+function SignOutButton() {
+  const { t } = useTranslation("odo")
+  const user = useCurrentUser()
+  if (!user) return null
+  return (
+    <Button variant="outline" onClick={() => void session.logout()}>
+      {t("errors.signOut")}
+    </Button>
+  )
+}
+
 /** For errors outside the signed-in shell (the sign-in page), with no chrome around them. */
 export function RootRouteError() {
   return (
@@ -42,9 +70,10 @@ export function RootRouteError() {
   )
 }
 
-/** An error in place of a page; `action` goes before the link home. */
+/** An error in place of a page; `action` goes before the link home, which the home page itself leaves out. */
 export function ErrorState({ icon: Icon, title, body, action }: { icon: LucideIcon; title: string; body: string; action?: ReactNode }) {
   const { t } = useTranslation("odo")
+  const atHome = useLocation().pathname === "/"
   return (
     <Empty className="border">
       <EmptyHeader>
@@ -56,14 +85,18 @@ export function ErrorState({ icon: Icon, title, body, action }: { icon: LucideIc
         </EmptyTitle>
         <EmptyDescription>{body}</EmptyDescription>
       </EmptyHeader>
-      <EmptyContent>
-        <div className="flex flex-wrap justify-center gap-2">
-          {action}
-          <Button asChild variant="outline">
-            <Link to="/">{t("errors.backHome")}</Link>
-          </Button>
-        </div>
-      </EmptyContent>
+      {(action || !atHome) && (
+        <EmptyContent>
+          <div className="flex flex-wrap justify-center gap-2">
+            {action}
+            {!atHome && (
+              <Button asChild variant="outline">
+                <Link to="/">{t("errors.backHome")}</Link>
+              </Button>
+            )}
+          </div>
+        </EmptyContent>
+      )}
     </Empty>
   )
 }

@@ -36,7 +36,8 @@
     "noLocationTitle": "Choose your working location",
     "noLocationBody": "This page depends on where you're working, and you haven't chosen a location yet.",
     "chooseLocation": "Choose a location",
-    "changeLocation": "Change location"
+    "changeLocation": "Change location",
+    "signOut": "Sign out"
   },
   "locationPicker": {
     "placeholder": "Choose a location",

@@ -66,7 +66,7 @@ How it differs from the current UI:
 - The shell's Odo theme, light and dark, with the stage colours as
   tokens (Q54).
 - `src/odo` is odo-ui-shell's core, synced by `scripts/sync-odo-core.sh`
-  (at the shell's 22271ea) and never edited here: a change to it goes
+  (at the shell's 351158f) and never edited here: a change to it goes
   into the shell first. It calls odo-org, odo-notify and odo-asset
   itself, so the vendored core's gaps (`src/ui/ideal/src/core`) go away.
 - Permissions are asked of odo-auth at the root (`requirePerm`,
